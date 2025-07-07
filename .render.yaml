@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: restobar-restaurante
+    env: php
+    plan: free
+    buildCommand: |
+      composer install --no-dev --optimize-autoloader
+  # Opcional: npm install && npm run build si usas Vite (dímelo si es el caso)
+    startCommand: |
+      php artisan config:clear
+      php artisan migrate --force
+      php artisan storage:link
+      php artisan config:cache
+      php artisan serve --host 0.0.0.0 --port 10000
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        value: pon_aqui_tu_clave_generada
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        value: tu-host
+      - key: DB_PORT
+        value: 3306
+      - key: DB_DATABASE
+        value: tu_base_de_datos
+      - key: DB_USERNAME
+        value: tu_usuario
+      - key: DB_PASSWORD
+        value: tu_contraseña
