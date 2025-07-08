@@ -1,22 +1,14 @@
 services:
   - type: web
     name: restobar-restaurante
-    env: php
+    runtime: docker
     plan: free
-    buildCommand: |
-      composer install --no-dev --optimize-autoloader
-    startCommand: |
-      php artisan migrate --force
-      php artisan storage:link
-      php artisan config:cache
-      php artisan serve --host 0.0.0.0 --port 10000
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: APP_ENV
         value: production
-      - key: APP_DEBUG
-        value: false
       - key: APP_KEY
-        value: base64:pon_aqui_tu_clave
+        value: base64:TU_CLAVE_APP_KEY
       - key: DB_CONNECTION
         value: mysql
       - key: DB_HOST
@@ -24,7 +16,7 @@ services:
       - key: DB_PORT
         value: 3306
       - key: DB_DATABASE
-        value: tu_db
+        value: tu_basededatos
       - key: DB_USERNAME
         value: tu_usuario
       - key: DB_PASSWORD
