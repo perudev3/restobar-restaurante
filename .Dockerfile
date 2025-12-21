@@ -34,7 +34,7 @@ RUN composer install --no-dev --optimize-autoloader
 # Nginx
 COPY nginx.conf /etc/nginx/nginx.conf
 
-EXPOSE 80
+EXPOSE 9000
 
 # ⬇️ TODO Laravel se ejecuta al iniciar el contenedor
 CMD php artisan key:generate --force \
