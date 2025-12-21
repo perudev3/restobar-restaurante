@@ -1,6 +1,10 @@
 FROM php:8.2-fpm
 
-# Dependencias del sistema
+# Eliminar Apache SI O SI
+RUN apt-get update && apt-get remove -y \
+    apache2 apache2-bin apache2-utils apache2-data || true
+
+# Dependencias necesarias
 RUN apt-get update && apt-get install -y \
     nginx \
     libpng-dev \
@@ -16,21 +20,20 @@ RUN apt-get update && apt-get install -y \
 # Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Directorio de trabajo
 WORKDIR /var/www/html
 COPY . .
 
-# Permisos
+# Permisos Laravel
 RUN chown -R www-data:www-data /var/www/html \
  && chmod -R 775 storage bootstrap/cache
 
-# Dependencias Laravel
+# Dependencias PHP
 RUN composer install --no-dev --optimize-autoloader
 
-# Configuración Nginx
+# Configuración nginx
 COPY nginx.conf /etc/nginx/nginx.conf
 
-# Limpieza cache
+# Limpieza
 RUN php artisan config:clear \
  && php artisan cache:clear \
  && php artisan storage:link || true
