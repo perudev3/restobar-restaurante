@@ -41,4 +41,5 @@ RUN php artisan config:clear \
 
 EXPOSE 80
 
-CMD ["sh", "-c", "php-fpm -D && nginx -g 'daemon off;'"]
+CMD php-fpm -D && nginx -g "daemon off;"
+
