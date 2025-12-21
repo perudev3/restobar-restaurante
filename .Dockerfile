@@ -1,6 +1,6 @@
 FROM php:8.2-fpm
 
-# Instalar dependencias
+# Dependencias del sistema
 RUN apt-get update && apt-get install -y \
     nginx \
     libpng-dev \
@@ -13,26 +13,28 @@ RUN apt-get update && apt-get install -y \
     default-mysql-client \
     && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
 
-# Instalar Composer
+# Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Copiar proyecto
+# Directorio de trabajo
 WORKDIR /var/www/html
 COPY . .
 
 # Permisos
 RUN chown -R www-data:www-data /var/www/html \
-    && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+ && chmod -R 775 storage bootstrap/cache
 
-# Instalar dependencias Laravel
+# Dependencias Laravel
 RUN composer install --no-dev --optimize-autoloader
 
-# Nginx config
-COPY ./nginx.conf /etc/nginx/nginx.conf
+# Configuración Nginx
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Limpieza cache
+RUN php artisan config:clear \
+ && php artisan cache:clear \
+ && php artisan storage:link || true
 
 EXPOSE 80
 
-RUN php artisan config:clear \
- && php artisan cache:clear
-
-CMD service nginx start && php-fpm
+CMD ["sh", "-c", "php-fpm -D && nginx -g 'daemon off;'"]
