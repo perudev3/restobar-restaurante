@@ -32,4 +32,7 @@ COPY ./nginx.conf /etc/nginx/nginx.conf
 
 EXPOSE 80
 
+RUN php artisan config:clear \
+ && php artisan cache:clear
+
 CMD service nginx start && php-fpm
