@@ -1,10 +1,10 @@
 FROM php:8.2-fpm
 
-# Eliminar Apache SI O SI
+# Eliminar Apache
 RUN apt-get update && apt-get remove -y \
     apache2 apache2-bin apache2-utils apache2-data || true
 
-# Dependencias necesarias
+# Dependencias del sistema
 RUN apt-get update && apt-get install -y \
     nginx \
     libpng-dev \
@@ -24,22 +24,21 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
 
-# Permisos Laravel
+# Permisos
 RUN chown -R www-data:www-data /var/www/html \
- && chmod -R 775 storage bootstrap/cache
+    && chmod -R 775 storage bootstrap/cache
 
 # Dependencias PHP
 RUN composer install --no-dev --optimize-autoloader
 
-# Configuración nginx
+# Nginx
 COPY nginx.conf /etc/nginx/nginx.conf
-
-# Limpieza
-RUN php artisan config:clear \
- && php artisan cache:clear \
- && php artisan storage:link || true
 
 EXPOSE 80
 
-CMD php-fpm -D && nginx -g "daemon off;"
-
+# ⬇️ TODO Laravel se ejecuta al iniciar el contenedor
+CMD php artisan key:generate --force \
+ && php artisan migrate --force \
+ && php artisan storage:link || true \
+ && php-fpm -D \
+ && nginx -g "daemon off;"
