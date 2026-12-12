@@ -10,30 +10,30 @@
 // JS global variables
 let config = {
   colors: {
-    primary: '#7367f0',
-    secondary: '#a8aaae',
+    primary: '#c8431f',
+    secondary: '#9c8d7e',
     success: '#28c76f',
-    info: '#00cfe8',
-    warning: '#ff9f43',
+    info: '#8b5e3c',
+    warning: '#f2a93b',
     danger: '#ea5455',
-    dark: '#4b4b4b',
+    dark: '#3a322c',
     black: '#000',
     white: '#fff',
     cardColor: '#fff',
-    bodyBg: '#f8f7fa',
-    bodyColor: '#6f6b7d',
-    headingColor: '#5d596c',
-    textMuted: '#a5a3ae',
-    borderColor: '#dbdade'
+    bodyBg: '#f8f1e7',
+    bodyColor: '#6b5e55',
+    headingColor: '#1f1a17',
+    textMuted: '#9a8b7c',
+    borderColor: '#e8dccb'
   },
   colors_label: {
-    primary: '#7367f029',
-    secondary: '#a8aaae29',
+    primary: '#c8431f29',
+    secondary: '#9c8d7e29',
     success: '#28c76f29',
-    info: '#00cfe829',
-    warning: '#ff9f4329',
+    info: '#8b5e3c29',
+    warning: '#f2a93b29',
     danger: '#ea545529',
-    dark: '#4b4b4b29'
+    dark: '#3a322c29'
   },
   colors_dark: {
     cardColor: '#2f3349',

@@ -66,8 +66,8 @@
 
 <body>
     <div class="cabecera">
-        <img src="{{ public_path('assets/img/branding/logo__mytems.jpg') }}" style="margin-top: 9px;" width="35%" height="7%">
-        <p style="font-size: 16px; font-weight: bold; margin-bottom: 0; margin-top: 10px;">RESTOBAR E.I.R.L.</p>
+        <img src="{{ public_path('assets/img/branding/umamipro-logo-doc.png') }}" style="margin-top: 9px;" width="35%" height="7%">
+        <p style="font-size: 16px; font-weight: bold; margin-bottom: 0; margin-top: 10px;">UmamiPro</p>
         <p style="font-size: 10.5px; margin-top:0; margin-bottom: 0;">JR MANCO CAPAC 452</p>
         <p style="font-size: 10.5px; margin-top:0; margin-bottom: 0;">LAMAS - SAN MARTIN</p>
         <p style="font-size: 14.5px; font-weight: bold; margin-top:0; margin-bottom: 0;">RUC: 20610316884</p>

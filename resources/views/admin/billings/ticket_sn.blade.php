@@ -66,7 +66,7 @@
 
 <body>
     <div class="cabecera">
-        <img src="{{ public_path('assets/img/branding/logo__mytems.jpg') }}" style="margin-top: 9px;" width="35%" height="7%">
+        <img src="{{ public_path('assets/img/branding/umamipro-logo-doc.png') }}" style="margin-top: 9px;" width="35%" height="7%">
         <p style="font-size: 16px; font-weight: bold; margin-bottom: 0; margin-top: 10px;">{{ $business->nombre_comercial }}</p>
         <p style="font-size: 10px; margin-top:0; margin-bottom: 0;">{{ $business->direccion }}</p>
         <p style="font-size: 10px; margin-top:0; margin-bottom: 0;">{{ $ubigeo["distrito"] }} - {{ $ubigeo["departamento"] }}</p>

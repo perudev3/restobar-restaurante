@@ -196,7 +196,7 @@
         <table class="header">
             <tr>
                 <td class="logo">
-                    <img src="{{ public_path('assets/img/branding/logo__mytems.jpg') }}" widht="100%" height="100%">
+                    <img src="{{ public_path('assets/img/branding/umamipro-logo-doc.png') }}" widht="100%" height="100%">
                 </td>
                 <td class="data">
                     <div class="data-name">
