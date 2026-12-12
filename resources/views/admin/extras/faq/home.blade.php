@@ -23,7 +23,7 @@
               </h2>
 
               <div id="accordionOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-                <div class="accordion-body" style="text-align: justify"> No, no cobramos por cada actualización. En RESTOBAR, las actualizaciones son parte de nuestro compromiso de mejorar constantemente nuestro software y brindar la mejor experiencia a nuestros usuarios. Las actualizaciones son gratuitas y se proporcionan de forma regular para mantener el software actualizado y seguro.
+                <div class="accordion-body" style="text-align: justify"> No, no cobramos por cada actualización. En UmamiPro, las actualizaciones son parte de nuestro compromiso de mejorar constantemente nuestro software y brindar la mejor experiencia a nuestros usuarios. Las actualizaciones son gratuitas y se proporcionan de forma regular para mantener el software actualizado y seguro.
                 </div>
               </div>
             </div>
@@ -50,11 +50,11 @@
             <div class="card accordion-item">
               <h2 class="accordion-header" id="headingFour">
                 <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#accordionFour" aria-expanded="false" aria-controls="accordionFour">
-                  ¿Por qué debería elegir Mytems en lugar de otros?
+                  ¿Por qué debería elegir UmamiPro en lugar de otros?
                 </button>
               </h2>
               <div id="accordionFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionExample">
-                <div class="accordion-body" style="text-align: justify;">La diferencia clave que nos distingue es nuestro compromiso con el soporte excepcional. En RESTOBAR, no solo ofrecemos soluciones de alta calidad, sino que también respaldamos nuestro servicio con un equipo de soporte t&eacute;cnico dedicado y receptivo. Estamos aqu&iacute; para ayudarte en cada paso del camino, brindando asistencia experta cuando la necesitas. Esta atenci&oacute;n al cliente excepcional es lo que nos hace destacar y es una de las razones principales para elegirnos.</div>
+                <div class="accordion-body" style="text-align: justify;">La diferencia clave que nos distingue es nuestro compromiso con el soporte excepcional. En UmamiPro, no solo ofrecemos soluciones de alta calidad, sino que también respaldamos nuestro servicio con un equipo de soporte t&eacute;cnico dedicado y receptivo. Estamos aqu&iacute; para ayudarte en cada paso del camino, brindando asistencia experta cuando la necesitas. Esta atenci&oacute;n al cliente excepcional es lo que nos hace destacar y es una de las razones principales para elegirnos.</div>
               </div>
             </div>
             <div class="card accordion-item">
