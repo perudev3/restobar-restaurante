@@ -1,0 +1,1307 @@
+/* =====================================================================
+   UmamiPro · Tema visual
+   Solo diseño: colores, tipografía, logo y componentes visuales.
+   Se carga DESPUÉS de los CSS de la plantilla y no modifica ninguna
+   lógica (PHP/JS). Para cambiar la paleta, edita las variables --up-*
+   y los valores de la sección "derivado de ..." (ver README del tema).
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap");
+
+:root {
+  --up-primary: #C8431F;      /* terracota del logo */
+  --up-primary-dark: #A8361A; /* hover / activo */
+  --up-accent: #F2A93B;       /* ámbar (llama del logo) */
+  --up-cream: #FFF6EA;        /* crema (tazón del logo) */
+  --up-ink: #1F1A17;          /* marrón casi negro */
+  --up-muted: #6B5E55;
+  --up-border: #EBD9C3;
+  --up-bg: #FAF5EE;
+  --up-font-display: "Outfit", "Public Sans", system-ui, sans-serif;
+
+  --bs-body-bg: var(--up-bg);
+  --bs-body-bg-rgb: 250, 245, 238;
+  --bs-body-color: #3A322C;
+  --bs-heading-color: var(--up-ink);
+  --bs-border-color: #E8DCCB;
+  --bs-secondary-color: var(--up-muted);
+}
+
+::selection { background: rgba(200, 67, 31, .2); }
+
+body { background-color: var(--up-bg); }
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 { font-family: var(--up-font-display); letter-spacing: -.01em; }
+
+/* ── Sidebar ───────────────────────────────────────────── */
+.bg-menu-theme { background-color: var(--up-ink) !important; color: #E9DCCB; }
+.bg-menu-theme .menu-inner-shadow {
+  background: linear-gradient(var(--up-ink) 41%, rgba(31, 26, 23, .11) 95%, rgba(31, 26, 23, 0));
+}
+.bg-menu-theme .menu-link,
+.bg-menu-theme .menu-horizontal-prev,
+.bg-menu-theme .menu-horizontal-next { color: #E9DCCB; }
+.bg-menu-theme .menu-link:hover,
+.bg-menu-theme .menu-link:focus { color: #fff; }
+.bg-menu-theme .menu-item.disabled .menu-link { color: #8F8173 !important; }
+.bg-menu-theme .menu-link.active,
+.bg-menu-theme .menu-item.open:not(.menu-item-closing) > .menu-toggle,
+.bg-menu-theme .menu-item.active > .menu-link { color: #fff; }
+.bg-menu-theme .menu-text { color: #E9DCCB; }
+.bg-menu-theme .menu-header { color: #B9A890; }
+.bg-menu-theme .menu-header:before { background-color: #B9A890; }
+.bg-menu-theme .menu-inner > .menu-item.open > .menu-link.menu-toggle,
+.bg-menu-theme .menu-inner > .menu-item.active > .menu-link.menu-toggle,
+.layout-menu-hover.layout-menu-collapsed .bg-menu-theme .menu-inner .menu-item.open > .menu-link.menu-toggle,
+.layout-menu-hover.layout-menu-collapsed .bg-menu-theme .menu-inner .menu-item.active > .menu-link.menu-toggle,
+.bg-menu-theme .menu-inner .menu-item.open > .menu-link.menu-toggle {
+  background: rgba(255, 246, 234, .08);
+}
+.bg-menu-theme .menu-sub > .menu-item > .menu-link:before { color: #B9A890; }
+.bg-menu-theme .menu-sub > .menu-item.active > .menu-link { color: var(--up-accent); }
+.bg-menu-theme .menu-sub > .menu-item.active > .menu-link:before { color: var(--up-accent); }
+.bg-menu-theme .menu-inner > .menu-item.open > .menu-sub::before { background-color: rgba(255, 246, 234, .12); }
+.bg-menu-theme.menu-vertical .menu-item.active > .menu-link:not(.menu-toggle) {
+  background: linear-gradient(72.47deg, var(--up-primary) 22.16%, rgba(200, 67, 31, .75) 76.47%);
+  box-shadow: 0 2px 8px 0 rgba(200, 67, 31, .45);
+}
+.menu-vertical .app-brand { border-bottom: 1px solid rgba(255, 246, 234, .08); }
+.app-brand-text { font-family: var(--up-font-display); font-weight: 800 !important; letter-spacing: -.02em; color: var(--up-cream) !important; text-transform: none; }
+.app-brand-text.pro-badge, .app-brand-text .pro { color: var(--up-accent); }
+.app-brand-logo img { border-radius: 10px; }
+.app-brand-logo.demo { width: 34px; height: 34px; }
+.app-brand-logo.demo img { width: 34px; height: 34px; }
+
+/* ── Barra superior ────────────────────────────────────── */
+.bg-navbar-theme { background-color: rgba(255, 252, 247, .94) !important; }
+.layout-navbar { box-shadow: 0 1px 0 var(--up-border), 0 4px 14px rgba(31, 26, 23, .05); }
+.layout-navbar-fixed .layout-page:before {
+  background: linear-gradient(180deg, rgba(250, 245, 238, .7) 44%, rgba(250, 245, 238, .43) 73%, rgba(250, 245, 238, 0));
+  -webkit-mask: linear-gradient(var(--up-bg), var(--up-bg) 18%, transparent 100%);
+  mask: linear-gradient(var(--up-bg), var(--up-bg) 18%, transparent 100%);
+}
+
+/* ── Tarjetas, tablas y formularios ────────────────────── */
+.card { border: 1px solid var(--up-border); border-radius: .85rem; box-shadow: 0 2px 10px rgba(31, 26, 23, .05); }
+.card-header, .card-footer { background-color: transparent; border-color: var(--up-border); }
+.table > :not(caption) > * > * { border-bottom-color: var(--up-border); }
+.table thead th, table.dataTable thead th {
+  background-color: var(--up-cream) !important;
+  color: var(--up-ink);
+  font-family: var(--up-font-display);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.table-hover > tbody > tr:hover > * { --bs-table-hover-bg: rgba(242, 169, 59, .1); }
+.form-control, .form-select, .select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple { border-color: #DCCBB4; }
+.form-control:focus, .form-select:focus { box-shadow: 0 0 0 .2rem rgba(200, 67, 31, .15); }
+.btn { border-radius: .55rem; font-weight: 600; }
+.btn-primary { box-shadow: 0 .125rem .375rem 0 rgba(200, 67, 31, .35); }
+.btn-warning, .bg-warning { --bs-btn-color: var(--up-ink); }
+.modal-content { border-radius: .9rem; border: 1px solid var(--up-border); }
+.dropdown-menu { border: 1px solid var(--up-border); box-shadow: 0 8px 24px rgba(31, 26, 23, .12); }
+.footer, .content-footer { color: var(--up-muted); }
+::-webkit-scrollbar-thumb { background-color: #D8C6AE; }
+
+/* ── Pantalla de carga ─────────────────────────────────── */
+.ID-load { background-color: var(--up-bg); color: var(--up-ink); font-family: var(--up-font-display); font-weight: 700; }
+.ID-load .id-load-content { border-top-color: var(--up-border); }
+
+/* ── Login / autenticación ─────────────────────────────── */
+.authentication-wrapper.authentication-cover { background: var(--up-cream); }
+.authentication-wrapper .auth-cover-bg-color { background-color: var(--up-cream); }
+.auth-brand { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.6rem; }
+.auth-brand img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 18px rgba(200, 67, 31, .3); }
+.auth-brand .auth-wordmark {
+  font-family: var(--up-font-display); font-weight: 800; font-size: 2rem; line-height: 1;
+  letter-spacing: -.03em; color: var(--up-ink); display: flex; align-items: center; gap: .35rem;
+}
+.auth-brand .auth-wordmark .pro {
+  background: var(--up-primary); color: var(--up-cream); border-radius: .5rem;
+  padding: .1rem .5rem .22rem; font-size: 1.65rem;
+}
+.auth-tagline { font-size: .72rem; letter-spacing: .28em; color: var(--up-muted); font-weight: 600; text-transform: uppercase; }
+.authentication-wrapper .btn-primary { padding: .7rem 1rem; }
+
+
+/* ── derivado de vendor/css/rtl/core.css ── */
+:root {
+    --bs-indigo: #a8361a;
+    --bs-purple: #c8431f;
+    --bs-primary: #c8431f;
+    --bs-primary-rgb: 200, 67, 31;
+    --bs-link-color: #c8431f;
+    --bs-link-hover-color: #a8361a
+}
+.table {
+    --bs-table-active-bg: rgba(200, 67, 31, 0.08)
+}
+.table-primary {
+    --bs-table-bg: #fdf6f4;
+    --bs-table-striped-bg: #faf3f1;
+    --bs-table-active-bg: #f0e8e6;
+    --bs-table-hover-bg: #f7efed
+}
+.form-control:focus {
+    border-color: #c8431f
+}
+.form-select:focus {
+    border-color: #c8431f
+}
+.form-check-input:focus {
+    border-color: #c8431f
+}
+.form-check-input:checked {
+    background-color: #c8431f;
+    border-color: #c8431f
+}
+.form-check-input[type=checkbox]:indeterminate {
+    background-color: #c8431f;
+    border-color: #c8431f
+}
+.btn-link {
+    --bs-btn-focus-shadow-rgb: 229, 159, 139
+}
+.dropdown-menu {
+    --bs-dropdown-link-hover-color: #c8431f;
+    --bs-dropdown-link-hover-bg: rgba(200, 67, 31, 0.08);
+    --bs-dropdown-link-active-bg: #c8431f
+}
+.dropdown-menu-dark {
+    --bs-dropdown-link-active-bg: #c8431f
+}
+.nav-tabs {
+    --bs-nav-tabs-link-active-color: #c8431f
+}
+.nav-pills {
+    --bs-nav-pills-link-active-bg: #c8431f
+}
+.accordion {
+    --bs-accordion-btn-focus-border-color: #c8431f
+}
+.pagination {
+    --bs-pagination-active-bg: #c8431f;
+    --bs-pagination-active-border-color: #c8431f
+}
+.progress {
+    --bs-progress-bar-bg: #c8431f
+}
+.list-group {
+    --bs-list-group-action-hover-color: #c8431f;
+    --bs-list-group-action-hover-bg: #fdf6f4;
+    --bs-list-group-action-active-color: #c8431f;
+    --bs-list-group-action-active-bg: #fdf6f4;
+    --bs-list-group-active-bg: #c8431f;
+    --bs-list-group-active-border-color: #c8431f
+}
+.link-primary {
+    color: #c8431f !important
+}
+.link-primary:hover, .link-primary:focus {
+    color: #a8361a !important
+}
+.nav-tabs .nav-link:not(.active):hover, .nav-tabs .nav-link:not(.active):focus,
+.nav-pills .nav-link:not(.active):hover,
+.nav-pills .nav-link:not(.active):focus {
+    color: #c8431f
+}
+.nav-tabs.widget-nav-tabs .nav-link.active {
+    border-color: #c8431f
+}
+.nav-tabs.widget-nav-tabs .nav-link.active .badge {
+    background-color: rgba(200, 67, 31, 0.08) !important;
+    color: #c8431f !important
+}
+.breadcrumb-item,
+.breadcrumb-item a {
+    color: #c8431f
+}
+.breadcrumb-item.active a:hover, .breadcrumb-item.active a:focus {
+    color: #c8431f
+}
+.border-primary {
+    border-color: #c8431f !important
+}
+.custom-option-icon.checked i,
+.custom-option-icon.checked svg {
+    color: #c8431f
+}
+.switch-secondary.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-secondary.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-success.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-success.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-info.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-info.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-warning.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-warning.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-danger.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-danger.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-dark.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-dark.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-gray.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-gray.switch .switch-input:focus ~ .switch-toggle-slider {
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.timeline .timeline-item .timeline-indicator i {
+    color: #c8431f
+}
+.timeline .timeline-item .timeline-point {
+    background-color: #c8431f
+}
+.bg-label-facebook {
+    background-color: #eee6e4 !important
+}
+.btn-label-facebook {
+    background: #ede4e2
+}
+.btn-label-facebook.disabled, .btn-label-facebook:disabled {
+    background: #eee6e4 !important
+}
+.btn-check:checked + .btn-outline-facebook, .btn-check:active + .btn-outline-facebook, .btn-outline-facebook:active, .btn-outline-facebook.active, .btn-outline-facebook.dropdown-toggle.show {
+    background-color: #ede4e2 !important
+}
+
+/* ── derivado de vendor/css/rtl/theme-default.css ── */
+.text-primary {
+    color: #c8431f !important
+}
+.text-body[href]:hover {
+    color: #a8361a !important
+}
+.bg-primary {
+    background-color: #c8431f !important
+}
+a.bg-primary:hover, a.bg-primary:focus {
+    background-color: #b83c1b !important
+}
+.dropdown-notifications-item:not(.mark-as-read) .dropdown-notifications-read span {
+    background-color: #c8431f
+}
+.bg-label-primary {
+    background-color: #fbeeea !important;
+    color: #c8431f !important
+}
+.bg-primary.bg-glow {
+    box-shadow: 0px 2px 3px 0px rgba(200, 67, 31, 0.3)
+}
+.page-item.active .page-link,
+.pagination li.active > a:not(.page-link) {
+    border-color: #c8431f;
+    background-color: #c8431f
+}
+.page-item > .page-link.active {
+    border-color: #c8431f;
+    background-color: #c8431f
+}
+.page-item.first .page-link.active, .page-item.last .page-link.active, .page-item.next .page-link.active, .page-item.prev .page-link.active, .page-item.previous .page-link.active {
+    border-color: #c8431f;
+    background-color: #c8431f
+}
+.progress-bar {
+    background-color: #c8431f
+}
+.modal-onboarding .carousel-indicators [data-bs-target] {
+    background-color: #c8431f
+}
+.carousel-control-prev,
+.carousel-control-next {
+    color: #c8431f
+}
+.carousel-control-prev:hover, .carousel-control-prev:focus,
+.carousel-control-next:hover,
+.carousel-control-next:focus {
+    color: #c8431f
+}
+.list-group-item-primary {
+    background-color: #fbede9;
+    border-color: #fbede9;
+    color: #c8431f !important
+}
+a.list-group-item-primary,
+button.list-group-item-primary {
+    color: #c8431f
+}
+a.list-group-item-primary:hover, a.list-group-item-primary:focus,
+button.list-group-item-primary:hover,
+button.list-group-item-primary:focus {
+    background-color: #fbede9;
+    color: #c8431f
+}
+a.list-group-item-primary.active,
+button.list-group-item-primary.active {
+    border-color: #c8431f;
+    background-color: #c8431f;
+    color: #c8431f
+}
+.list-group-item-action.active, .list-group-item-action.active:hover, .list-group-item-action.active:focus {
+    border-color: #c8431f;
+    background-color: #c8431f
+}
+.list-group.list-group-timeline .list-group-timeline-primary:before {
+    background-color: #c8431f
+}
+.alert-primary {
+    background-color: #fbede9;
+    border-color: #fbede9;
+    color: #c8431f
+}
+.alert-primary .alert-link {
+    color: #c8431f
+}
+.card .alert-primary hr {
+    background-color: #c8431f !important
+}
+.tooltip-primary .tooltip-inner, .tooltip-primary > .tooltip .tooltip-inner, .ngb-tooltip-primary + ngb-tooltip-window .tooltip-inner {
+    background: #c8431f
+}
+.tooltip-primary.bs-tooltip-auto[data-popper-placement=top] .tooltip-arrow::before, .tooltip-primary > .tooltip.bs-tooltip-auto[data-popper-placement=top] .tooltip-arrow::before, .ngb-tooltip-primary + ngb-tooltip-window.bs-tooltip-auto[data-popper-placement=top] .tooltip-arrow::before {
+    border-top-color: #c8431f
+}
+.tooltip-primary.bs-tooltip-auto[data-popper-placement=left] .tooltip-arrow::before, .tooltip-primary > .tooltip.bs-tooltip-auto[data-popper-placement=left] .tooltip-arrow::before, .ngb-tooltip-primary + ngb-tooltip-window.bs-tooltip-auto[data-popper-placement=left] .tooltip-arrow::before {
+    border-left-color: #c8431f
+}
+[dir=rtl] .tooltip-primary.bs-tooltip-auto[data-popper-placement=left] .tooltip-arrow::before, [dir=rtl] .tooltip-primary > .tooltip.bs-tooltip-auto[data-popper-placement=left] .tooltip-arrow::before, [dir=rtl] .ngb-tooltip-primary + ngb-tooltip-window.bs-tooltip-auto[data-popper-placement=left] .tooltip-arrow::before {
+    border-right-color: #c8431f
+}
+.tooltip-primary.bs-tooltip-auto[data-popper-placement=bottom] .tooltip-arrow::before, .tooltip-primary > .tooltip.bs-tooltip-auto[data-popper-placement=bottom] .tooltip-arrow::before, .ngb-tooltip-primary + ngb-tooltip-window.bs-tooltip-auto[data-popper-placement=bottom] .tooltip-arrow::before {
+    border-bottom-color: #c8431f
+}
+.tooltip-primary.bs-tooltip-auto[data-popper-placement=right] .tooltip-arrow::before, .tooltip-primary > .tooltip.bs-tooltip-auto[data-popper-placement=right] .tooltip-arrow::before, .ngb-tooltip-primary + ngb-tooltip-window.bs-tooltip-auto[data-popper-placement=right] .tooltip-arrow::before {
+    border-right-color: #c8431f
+}
+[dir=rtl] .tooltip-primary.bs-tooltip-auto[data-popper-placement=right] .tooltip-arrow::before, [dir=rtl] .tooltip-primary > .tooltip.bs-tooltip-auto[data-popper-placement=right] .tooltip-arrow::before, [dir=rtl] .ngb-tooltip-primary + ngb-tooltip-window.bs-tooltip-auto[data-popper-placement=right] .tooltip-arrow::before {
+    border-left-color: #c8431f
+}
+.popover-primary, .popover-primary > .popover, .ngb-popover-primary + ngb-popover-window {
+    background: #c8431f
+}
+.popover-primary .popover-header, .popover-primary > .popover .popover-header, .ngb-popover-primary + ngb-popover-window .popover-header {
+    border-color: #c8431f
+}
+.popover-primary.bs-popover-auto[data-popper-placement=top] > .popover-arrow::after, .popover-primary > .popover.bs-popover-auto[data-popper-placement=top] > .popover-arrow::after, .ngb-popover-primary + ngb-popover-window.bs-popover-auto[data-popper-placement=top] > .popover-arrow::after {
+    border-top-color: #c8431f !important
+}
+.popover-primary.bs-popover-auto[data-popper-placement=right] > .popover-arrow::after, .popover-primary > .popover.bs-popover-auto[data-popper-placement=right] > .popover-arrow::after, .ngb-popover-primary + ngb-popover-window.bs-popover-auto[data-popper-placement=right] > .popover-arrow::after {
+    border-right-color: #c8431f !important
+}
+[dir=rtl] .popover-primary.bs-popover-auto[data-popper-placement=right] > .popover-arrow::after, [dir=rtl] .popover-primary > .popover.bs-popover-auto[data-popper-placement=right] > .popover-arrow::after, [dir=rtl] .ngb-popover-primary + ngb-popover-window.bs-popover-auto[data-popper-placement=right] > .popover-arrow::after {
+    border-left-color: #c8431f !important
+}
+.popover-primary.bs-popover-auto[data-popper-placement=bottom] > .popover-arrow::after, .popover-primary > .popover.bs-popover-auto[data-popper-placement=bottom] > .popover-arrow::after, .ngb-popover-primary + ngb-popover-window.bs-popover-auto[data-popper-placement=bottom] > .popover-arrow::after {
+    border-bottom-color: #c8431f !important
+}
+.popover-primary.bs-popover-auto[data-popper-placement=left] > .popover-arrow::after, .popover-primary > .popover.bs-popover-auto[data-popper-placement=left] > .popover-arrow::after, .ngb-popover-primary + ngb-popover-window.bs-popover-auto[data-popper-placement=left] > .popover-arrow::after {
+    border-left-color: #c8431f !important
+}
+[dir=rtl] .popover-primary.bs-popover-auto[data-popper-placement=left] > .popover-arrow::after, [dir=rtl] .popover-primary > .popover.bs-popover-auto[data-popper-placement=left] > .popover-arrow::after, [dir=rtl] .ngb-popover-primary + ngb-popover-window.bs-popover-auto[data-popper-placement=left] > .popover-arrow::after {
+    border-right-color: #c8431f !important
+}
+.table-primary {
+    --bs-table-bg: #fdf6f4;
+    --bs-table-striped-bg: #faf3f1;
+    --bs-table-active-bg: #f0e8e6;
+    --bs-table-hover-bg: #f7efed
+}
+.btn-primary {
+    background-color: #c8431f;
+    border-color: #c8431f
+}
+.btn-primary:hover {
+    background-color: #a8361a !important;
+    border-color: #a8361a !important
+}
+.btn-check:focus + .btn-primary, .btn-primary:focus, .btn-primary.focus {
+    background-color: #a8361a;
+    border-color: #a8361a
+}
+.btn-check:checked + .btn-primary, .btn-check:active + .btn-primary, .btn-primary:active, .btn-primary.active, .btn-primary.show.dropdown-toggle, .show > .btn-primary.dropdown-toggle {
+    background-color: #a8361a !important;
+    border-color: #a8361a !important
+}
+.btn-primary.disabled, .btn-primary:disabled {
+    background-color: #c8431f !important;
+    border-color: #c8431f !important
+}
+.btn-group .btn-primary,
+.input-group .btn-primary {
+    border-right: 1px solid #a8361a;
+    border-left: 1px solid #a8361a
+}
+.btn-label-primary {
+    color: #c8431f;
+    background: #fbede9
+}
+.btn-label-primary.waves-effect .waves-ripple {
+    background: radial-gradient(rgba(200, 67, 31, 0.2) 0, rgba(200, 67, 31, 0.3) 40%, rgba(200, 67, 31, 0.4) 50%, rgba(200, 67, 31, 0.5) 60%, rgba(255, 255, 255, 0) 70%)
+}
+.btn-label-primary:hover {
+    background: #f7e4df !important;
+    color: #c8431f !important
+}
+.btn-label-primary:focus, .btn-label-primary.focus {
+    color: #c8431f;
+    background: #f7e4df
+}
+.btn-label-primary:active, .btn-label-primary.active, .btn-label-primary.show.dropdown-toggle, .show > .btn-label-primary.dropdown-toggle {
+    color: #c8431f !important;
+    background-color: #f7e4df !important
+}
+.btn-label-primary.disabled, .btn-label-primary:disabled {
+    color: #c8431f !important;
+    background: #fbeeea !important
+}
+.btn-group .btn-label-primary,
+.input-group .btn-label-primary {
+    border-right: 1px solid #f7e4df;
+    border-left: 1px solid #f7e4df
+}
+.btn-outline-primary {
+    color: #c8431f;
+    border-color: #c8431f
+}
+.btn-outline-primary.waves-effect .waves-ripple {
+    background: radial-gradient(rgba(200, 67, 31, 0.2) 0, rgba(200, 67, 31, 0.3) 40%, rgba(200, 67, 31, 0.4) 50%, rgba(200, 67, 31, 0.5) 60%, rgba(255, 255, 255, 0) 70%)
+}
+.btn-outline-primary:hover {
+    color: #c8431f !important;
+    background-color: #fdf6f4 !important;
+    border-color: #c8431f !important
+}
+.btn-check:focus + .btn-outline-primary, .btn-outline-primary:focus {
+    color: #c8431f;
+    background-color: #fdf6f4;
+    border-color: #c8431f
+}
+.btn-check:checked + .btn-outline-primary, .btn-check:active + .btn-outline-primary, .btn-outline-primary:active, .btn-outline-primary.active, .btn-outline-primary.dropdown-toggle.show {
+    color: #c8431f !important;
+    background-color: #fbede9 !important;
+    border-color: #c8431f !important
+}
+.btn-outline-primary.disabled, .btn-outline-primary:disabled {
+    color: #c8431f !important
+}
+.btn-outline-primary .badge {
+    background: #c8431f;
+    border-color: #c8431f
+}
+.btn-outline-primary:hover .badge,
+.btn-outline-primary:focus:hover .badge,
+.btn-outline-primary:active .badge,
+.btn-outline-primary.active .badge,
+.show > .btn-outline-primary.dropdown-toggle .badge {
+    background: #c8431f;
+    border-color: #c8431f
+}
+.dropdown-item:not(.disabled).active,
+.dropdown-item:not(.disabled):active {
+    background-color: #c8431f
+}
+.dropdown-menu > li:not(.disabled) > a:not(.dropdown-item):active,
+.dropdown-menu > li.active:not(.disabled) > a:not(.dropdown-item) {
+    background-color: #c8431f
+}
+.nav-pills .nav-link.active, .nav-pills .nav-link.active:hover, .nav-pills .nav-link.active:focus {
+    background-color: #c8431f
+}
+.nav-tabs .nav-link.active, .nav-tabs .nav-link.active:hover, .nav-tabs .nav-link.active:focus,
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-link.active:hover,
+.nav-tabs .nav-link.active:focus {
+    box-shadow: 0 -2px 0 #c8431f inset
+}
+.nav-align-bottom .nav-tabs .nav-link.active, .nav-align-bottom .nav-tabs .nav-link.active:hover, .nav-align-bottom .nav-tabs .nav-link.active:focus,
+.nav-align-bottom .nav-tabs .nav-link.active,
+.nav-align-bottom .nav-tabs .nav-link.active:hover,
+.nav-align-bottom .nav-tabs .nav-link.active:focus {
+    box-shadow: 0 2px 0 #c8431f inset
+}
+.nav-align-left .nav-tabs .nav-link.active, .nav-align-left .nav-tabs .nav-link.active:hover, .nav-align-left .nav-tabs .nav-link.active:focus,
+.nav-align-left .nav-tabs .nav-link.active,
+.nav-align-left .nav-tabs .nav-link.active:hover,
+.nav-align-left .nav-tabs .nav-link.active:focus {
+    box-shadow: -2px 0px 0 #c8431f inset
+}
+.nav-align-right .nav-tabs .nav-link.active, .nav-align-right .nav-tabs .nav-link.active:hover, .nav-align-right .nav-tabs .nav-link.active:focus,
+.nav-align-right .nav-tabs .nav-link.active,
+.nav-align-right .nav-tabs .nav-link.active:hover,
+.nav-align-right .nav-tabs .nav-link.active:focus {
+    box-shadow: 2px 0px 0 #c8431f inset
+}
+[dir=rtl] .nav-align-left .nav-tabs .nav-link.active, [dir=rtl] .nav-align-left .nav-tabs .nav-link.active:hover, [dir=rtl] .nav-align-left .nav-tabs .nav-link.active:focus,
+[dir=rtl] .nav-align-left .nav-tabs .nav-link.active,
+[dir=rtl] .nav-align-left .nav-tabs .nav-link.active:hover,
+[dir=rtl] .nav-align-left .nav-tabs .nav-link.active:focus {
+    box-shadow: 2px 0px 0 #c8431f inset
+}
+[dir=rtl] .nav-align-right .nav-tabs .nav-link.active, [dir=rtl] .nav-align-right .nav-tabs .nav-link.active:hover, [dir=rtl] .nav-align-right .nav-tabs .nav-link.active:focus,
+[dir=rtl] .nav-align-right .nav-tabs .nav-link.active,
+[dir=rtl] .nav-align-right .nav-tabs .nav-link.active:hover,
+[dir=rtl] .nav-align-right .nav-tabs .nav-link.active:focus {
+    box-shadow: -2px 0px 0 #c8431f inset
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: #c8431f
+}
+.input-group:focus-within .form-control,
+.input-group:focus-within .input-group-text {
+    border-color: #c8431f
+}
+.form-check-input:focus {
+    border-color: #c8431f
+}
+.form-check-input:checked, .form-check-input[type=checkbox]:indeterminate {
+    background-color: #c8431f;
+    border-color: #c8431f
+}
+.custom-option.checked {
+    border: 1px solid #c8431f
+}
+.form-control:focus ~ .form-label {
+    border-color: #c8431f
+}
+.switch-input:checked ~ .switch-toggle-slider {
+    background: #c8431f
+}
+.switch-input:focus ~ .switch-toggle-slider {
+    border: 1px solid #c8431f;
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-primary.switch .switch-input:checked ~ .switch-toggle-slider {
+    background: #c8431f
+}
+.switch-primary.switch .switch-input:focus ~ .switch-toggle-slider {
+    border: 1px solid #c8431f;
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline.switch .switch-input:checked ~ .switch-toggle-slider {
+    border: 1px solid #c8431f;
+    color: #c8431f
+}
+.switch-outline.switch .switch-input:checked ~ .switch-toggle-slider:after {
+    background: #c8431f
+}
+.switch-outline.switch .switch-input:focus ~ .switch-toggle-slider {
+    border: 1px solid #c8431f;
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.switch-outline-primary.switch .switch-input:checked ~ .switch-toggle-slider {
+    border: 1px solid #c8431f;
+    color: #c8431f
+}
+.switch-outline-primary.switch .switch-input:checked ~ .switch-toggle-slider:after {
+    background: #c8431f
+}
+.switch-outline-primary.switch .switch-input:focus ~ .switch-toggle-slider {
+    border: 1px solid #c8431f;
+    box-shadow: 0 0 0.25rem 0.05rem rgba(200, 67, 31, 0.1)
+}
+.timeline .timeline-item-primary .timeline-event {
+    background-color: rgba(200, 67, 31, 0.1)
+}
+.timeline .timeline-item-primary .timeline-event:before {
+    border-left-color: rgba(200, 67, 31, 0.1) !important;
+    border-right-color: rgba(200, 67, 31, 0.1) !important
+}
+.timeline .timeline-point-primary {
+    background-color: #c8431f !important;
+    box-shadow: 0 0 0 0.1875rem rgba(200, 67, 31, 0.16)
+}
+.timeline .timeline-indicator-primary i {
+    color: #c8431f !important
+}
+.divider.divider-primary.divider-vertical:before, .divider.divider-primary.divider-vertical:after,
+.divider.divider-primary .divider-text:before,
+.divider.divider-primary .divider-text:after {
+    border-color: #c8431f
+}
+.navbar.bg-primary {
+    background-color: rgba(200, 67, 31, 0.95) !important;
+    color: #f9e7e2
+}
+.navbar.bg-primary .navbar-search-wrapper .navbar-search-icon,
+.navbar.bg-primary .navbar-search-wrapper .search-input {
+    color: #f9e7e2
+}
+.navbar.bg-primary .search-input-wrapper .search-input,
+.navbar.bg-primary .search-input-wrapper .search-toggler {
+    background-color: #c8431f !important;
+    color: #f9e7e2
+}
+.navbar.bg-primary .navbar-nav > .nav-link,
+.navbar.bg-primary .navbar-nav > .nav-item > .nav-link,
+.navbar.bg-primary .navbar-nav > .nav > .nav-item > .nav-link {
+    color: #f9e7e2
+}
+.navbar.bg-primary .navbar-nav > .nav-link.disabled,
+.navbar.bg-primary .navbar-nav > .nav-item > .nav-link.disabled,
+.navbar.bg-primary .navbar-nav > .nav > .nav-item > .nav-link.disabled {
+    color: #efc4b7 !important
+}
+.navbar.bg-primary .navbar-toggler {
+    color: #f9e7e2
+}
+.navbar.bg-primary .navbar-text {
+    color: #f9e7e2
+}
+.menu.bg-primary {
+    background-color: #c8431f !important;
+    color: #f9e7e2
+}
+.menu.bg-primary.menu-horizontal {
+    background-color: rgba(200, 67, 31, 0.95) !important
+}
+.menu.bg-primary .menu-link,
+.menu.bg-primary .menu-horizontal-prev,
+.menu.bg-primary .menu-horizontal-next {
+    color: #f9e7e2
+}
+.menu.bg-primary .menu-item.disabled .menu-link,
+.menu.bg-primary .menu-horizontal-prev.disabled,
+.menu.bg-primary .menu-horizontal-next.disabled {
+    color: #efc4b7 !important
+}
+.menu.bg-primary.menu-vertical .menu-item.active > .menu-link:not(.menu-toggle) {
+    background: linear-gradient(72.47deg, #cf5230 22.16%, rgba(207, 82, 48, 0.7) 76.47%);
+    box-shadow: 0px 2px 6px 0px rgba(207, 82, 48, 0.48)
+}
+[dir=rtl] .menu.bg-primary.menu-vertical .menu-item.active > .menu-link:not(.menu-toggle) {
+    background: linear-gradient(72.47deg, rgba(207, 82, 48, 0.7) 22.16%, #cf5230 76.47%) !important
+}
+.menu.bg-primary.menu-horizontal .menu-inner > .menu-item.active > .menu-link.menu-toggle {
+    background: linear-gradient(72.47deg, #cf5230 22.16%, rgba(207, 82, 48, 0.7) 76.47%);
+    box-shadow: 0px 2px 6px 0px rgba(207, 82, 48, 0.48)
+}
+[dir=rtl] .menu.bg-primary.menu-horizontal .menu-inner > .menu-item.active > .menu-link.menu-toggle {
+    background: linear-gradient(72.47deg, rgba(207, 82, 48, 0.7) 22.16%, #cf5230 76.47%);
+    box-shadow: 0px 2px 6px 0px rgba(207, 82, 48, 0.48)
+}
+.menu.bg-primary.menu-horizontal .menu-inner .menu-item:not(.menu-item-closing) > .menu-sub,
+.menu.bg-primary.menu-horizontal .menu-inner .menu-item.open > .menu-toggle {
+    background: #c8431f
+}
+.menu.bg-primary.menu-horizontal .menu-item.active > .menu-link:not(.menu-toggle) {
+    background: #c8431f;
+    color: #cf5230 !important
+}
+.menu.bg-primary .menu-inner-shadow {
+    background: linear-gradient(#c8431f 41%, rgba(200, 67, 31, 0.11) 95%, rgba(200, 67, 31, 0))
+}
+.menu.bg-primary .menu-header {
+    color: #f3d1c7
+}
+.menu.bg-primary .menu-block::before {
+    background-color: #f3d1c7
+}
+.layout-footer-fixed .layout-horizontal .footer.bg-primary {
+    background-color: #c8431f !important;
+    color: #f9e7e2
+}
+.layout-footer-fixed .layout-wrapper:not(.layout-horizontal) .footer.bg-primary .footer-container {
+    background-color: #c8431f !important;
+    color: #f9e7e2
+}
+.footer.bg-primary .footer-link {
+    color: #f9e7e2
+}
+.footer.bg-primary .footer-link.disabled {
+    color: #efc4b7 !important
+}
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+    color: #c8431f
+}
+.form-floating > .form-control:-webkit-autofill ~ label {
+    color: #c8431f
+}
+.svg-illustration svg {
+    fill: #c8431f
+}
+.jstree-default .jstree-wholerow-hovered,
+.jstree-default .jstree-hovered {
+    background: rgba(200, 67, 31, 0.08);
+    color: #c8431f
+}
+.jstree-default .jstree-wholerow-clicked,
+.jstree-default .jstree-clicked {
+    background: #c8431f
+}
+.jstree-default-dark .jstree-wholerow-hovered,
+.jstree-default-dark .jstree-hovered {
+    background: rgba(200, 67, 31, 0.08);
+    color: #c8431f
+}
+.jstree-default-dark .jstree-wholerow-clicked,
+.jstree-default-dark .jstree-clicked {
+    background: #c8431f
+}
+html:not([dir=rtl]) .border-primary,
+html[dir=rtl] .border-primary {
+    border-color: #c8431f !important
+}
+a {
+    color: #c8431f
+}
+a:hover {
+    color: #d85a38
+}
+.fill-primary {
+    fill: #c8431f
+}
+.noUi-primary .noUi-base .noUi-connect {
+    background: #c8431f !important
+}
+.noUi-primary .noUi-base .noUi-origin .noUi-handle {
+    background: #92301a !important
+}
+.select2-container--default.select2-container--focus .select2-selection, .select2-container--default.select2-container--open .select2-selection {
+    border-color: #c8431f !important
+}
+.select2-primary .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background: rgba(200, 67, 31, 0.16) !important;
+    color: #c8431f !important
+}
+.tagify--focus {
+    border-color: #c8431f !important
+}
+.tagify__dropdown__item--active {
+    background: #c8431f !important
+}
+table.dataTable.dtr-column > tbody > tr > td.control:before,
+table.dataTable.dtr-column > tbody > tr > th.control:before {
+    background-color: #c8431f
+}
+.bootstrap-select .dropdown-menu.inner a[aria-selected=true] {
+    background: #c8431f !important
+}
+.bootstrap-select .dropdown-toggle.show {
+    border-color: #c8431f
+}
+.datepicker table tr td.active, .datepicker table tr td.active.highlighted,
+.datepicker table tr td .focused,
+.datepicker table tr td span.active,
+.datepicker table tr td span.active.disabled, .datepicker table tr td.range-start, .datepicker table tr td.range-end {
+    background: #c8431f !important
+}
+.datepicker table tr td.range, .datepicker table tr td.range.highlighted, .datepicker table tr td.range.today {
+    color: #c8431f !important;
+    background: #fbede9 !important
+}
+.datepicker table tr td.range.focused, .datepicker table tr td.range.highlighted.focused, .datepicker table tr td.range.today.focused {
+    background: #f7e4df !important
+}
+.datepicker table tr td.range.disabled, .datepicker table tr td.range.highlighted.disabled, .datepicker table tr td.range.today.disabled {
+    background: rgba(251, 237, 233, 0.5) !important;
+    color: rgba(200, 67, 31, 0.5) !important
+}
+.datepicker table tr td.today:not(.active) {
+    box-shadow: 0 0 0 1px #c8431f
+}
+.flatpickr-day.today {
+    border-color: #c8431f
+}
+.flatpickr-day.inRange, .flatpickr-day.nextMonthDay.inRange, .flatpickr-day.prevMonthDay.inRange, .flatpickr-day.today.inRange, .flatpickr-day.prevMonthDay.today.inRange, .flatpickr-day.nextMonthDay.today.inRange {
+    color: #c8431f !important;
+    background: #fbede9 !important;
+    border-color: #fbede9 !important
+}
+.flatpickr-day.selected, .flatpickr-day.selected.inRange, .flatpickr-day.selected:focus, .flatpickr-day.selected:hover, .flatpickr-day.selected.nextMonthDay, .flatpickr-day.selected.prevMonthDay, .flatpickr-day.startRange, .flatpickr-day.startRange.inRange, .flatpickr-day.startRange:focus, .flatpickr-day.startRange:hover, .flatpickr-day.startRange.nextMonthDay, .flatpickr-day.startRange.prevMonthDay, .flatpickr-day.endRange, .flatpickr-day.endRange.inRange, .flatpickr-day.endRange:focus, .flatpickr-day.endRange:hover, .flatpickr-day.endRange.nextMonthDay, .flatpickr-day.endRange.prevMonthDay, .flatpickr-day.week.selected {
+    background: #c8431f !important;
+    border-color: #c8431f !important
+}
+.daterangepicker td.active:not(.off) {
+    background: #c8431f !important
+}
+.daterangepicker .start-date:not(.end-date):not(.off),
+.daterangepicker .end-date:not(.start-date):not(.off) {
+    background-color: #c8431f
+}
+.daterangepicker .start-date:not(.end-date):not(.off):hover,
+.daterangepicker .end-date:not(.start-date):not(.off):hover {
+    background-color: #c8431f !important
+}
+.daterangepicker .input-mini.active {
+    border-color: #c8431f !important
+}
+.daterangepicker td.in-range:not(.start-date):not(.end-date):not(.off) {
+    color: #c8431f !important;
+    background-color: #fbede9 !important
+}
+.ranges li.active {
+    background-color: #c8431f !important
+}
+li.ui-timepicker-selected,
+.ui-timepicker-list .ui-timepicker-selected:hover {
+    background: #c8431f !important
+}
+.ql-snow.ql-toolbar button:hover,
+.ql-snow.ql-toolbar button:focus,
+.ql-snow.ql-toolbar button.ql-active,
+.ql-snow.ql-toolbar .ql-picker-label:hover,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active,
+.ql-snow.ql-toolbar .ql-picker-item:hover,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected,
+.ql-snow .ql-toolbar button:hover,
+.ql-snow .ql-toolbar button:focus,
+.ql-snow .ql-toolbar button.ql-active,
+.ql-snow .ql-toolbar .ql-picker-label:hover,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active,
+.ql-snow .ql-toolbar .ql-picker-item:hover,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected {
+    color: #c8431f !important
+}
+.ql-snow.ql-toolbar button:hover .ql-fill,
+.ql-snow.ql-toolbar button:focus .ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-fill,
+.ql-snow.ql-toolbar button:hover .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button:focus .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar button:hover .ql-fill,
+.ql-snow .ql-toolbar button:focus .ql-fill,
+.ql-snow .ql-toolbar button.ql-active .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-fill,
+.ql-snow .ql-toolbar button:hover .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar button:focus .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar button.ql-active .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke.ql-fill,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill {
+    fill: #c8431f !important
+}
+.ql-snow.ql-toolbar button:hover .ql-stroke,
+.ql-snow.ql-toolbar button:focus .ql-stroke,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke,
+.ql-snow.ql-toolbar button:hover .ql-stroke-miter,
+.ql-snow.ql-toolbar button:focus .ql-stroke-miter,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke-miter,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter,
+.ql-snow .ql-toolbar button:hover .ql-stroke,
+.ql-snow .ql-toolbar button:focus .ql-stroke,
+.ql-snow .ql-toolbar button.ql-active .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke,
+.ql-snow .ql-toolbar button:hover .ql-stroke-miter,
+.ql-snow .ql-toolbar button:focus .ql-stroke-miter,
+.ql-snow .ql-toolbar button.ql-active .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke-miter,
+.ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter {
+    stroke: #c8431f !important
+}
+.tt-suggestion:active,
+.tt-cursor {
+    background: #c8431f !important
+}
+.dropzone.dz-drag-hover {
+    border-color: #c8431f !important
+}
+.swiper-pagination-bullet.swiper-pagination-bullet-active,
+.swiper-pagination.swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+    background: #c8431f !important
+}
+.sk-primary.sk-plane,
+.sk-primary .sk-chase-dot:before,
+.sk-primary .sk-bounce-dot,
+.sk-primary .sk-wave-rect,
+.sk-primary.sk-pulse,
+.sk-primary .sk-swing-dot,
+.sk-primary .sk-circle-dot:before,
+.sk-primary .sk-circle-fade-dot:before,
+.sk-primary .sk-grid-cube,
+.sk-primary .sk-fold-cube:before {
+    background-color: #c8431f
+}
+.plyr input[type=range]::-ms-fill-lower {
+    background: #c8431f !important
+}
+.plyr input[type=range]:active::-webkit-slider-thumb {
+    background: #c8431f !important
+}
+.plyr input[type=range]:active::-moz-range-thumb {
+    background: #c8431f !important
+}
+.plyr input[type=range]:active::-ms-thumb {
+    background: #c8431f !important
+}
+.plyr--video .plyr__control.plyr__control--overlaid,
+.plyr--video .plyr__controls button.tab-focus:focus,
+.plyr--video .plyr__control[aria-expanded=true],
+.plyr--video .plyr__controls button:hover {
+    background: #c8431f !important
+}
+.plyr--audio .plyr__controls button.tab-focus:focus,
+.plyr--audio .plyr__control[aria-expanded=true],
+.plyr--audio .plyr__controls button:hover {
+    background: #c8431f !important
+}
+.plyr__play-large {
+    background: #c8431f !important
+}
+.plyr__progress--played,
+.plyr__volume--display {
+    color: #c8431f !important
+}
+.plyr--full-ui input[type=range] {
+    color: #c8431f !important
+}
+.plyr__menu__container .plyr__control[role=menuitemradio][aria-checked=true]::before {
+    background: #c8431f !important
+}
+.fc .fc-event-primary:not(.fc-list-event) {
+    background-color: #fbeeea !important;
+    color: #c8431f !important
+}
+.fc .fc-event-primary.fc-list-event .fc-list-event-dot {
+    border-color: #c8431f !important
+}
+.fc .fc-button-primary:not(.fc-prev-button):not(.fc-next-button) {
+    background-color: rgba(200, 67, 31, 0.16) !important;
+    color: #c8431f
+}
+.fc .fc-button-primary:not(.fc-prev-button):not(.fc-next-button).fc-button-active, .fc .fc-button-primary:not(.fc-prev-button):not(.fc-next-button):hover {
+    background-color: rgba(200, 67, 31, 0.24) !important;
+    color: #c8431f
+}
+.swal2-progress-steps[class] .swal2-progress-step.swal2-active-progress-step,
+.swal2-progress-steps[class] .swal2-progress-step-line,
+.swal2-progress-steps[class] .swal2-active-progress-step,
+.swal2-progress-steps[class] .swal2-progress-step {
+    background: #c8431f
+}
+.swal2-progress-steps[class] .swal2-progress-step.swal2-active-progress-step ~ .swal2-progress-step,
+.swal2-progress-steps[class] .swal2-progress-step.swal2-active-progress-step ~ .swal2-progress-step-line {
+    background: #fbeeea
+}
+.pcr-app .pcr-type.active,
+.pcr-app .pcr-save {
+    background: #c8431f !important
+}
+.icon-card.active {
+    outline: 1px solid #c8431f
+}
+.icon-card.active i,
+.icon-card.active svg {
+    color: #c8431f
+}
+.shepherd-element .shepherd-button:not(:disabled).btn-primary {
+    background-color: #c8431f;
+    border-color: #c8431f
+}
+.shepherd-element .shepherd-button:not(:disabled).btn-primary:hover {
+    background-color: #a8361a !important;
+    border-color: #a8361a !important
+}
+.btn-check:focus + .shepherd-element .shepherd-button:not(:disabled).btn-primary, .shepherd-element .shepherd-button:not(:disabled).btn-primary:focus, .shepherd-element .shepherd-button:not(:disabled).btn-primary.focus {
+    background-color: #a8361a;
+    border-color: #a8361a
+}
+.btn-check:checked + .shepherd-element .shepherd-button:not(:disabled).btn-primary, .btn-check:active + .shepherd-element .shepherd-button:not(:disabled).btn-primary, .shepherd-element .shepherd-button:not(:disabled).btn-primary:active, .shepherd-element .shepherd-button:not(:disabled).btn-primary.active, .shepherd-element .shepherd-button:not(:disabled).btn-primary.show.dropdown-toggle, .show > .shepherd-element .shepherd-button:not(:disabled).btn-primary.dropdown-toggle {
+    background-color: #a8361a !important;
+    border-color: #a8361a !important
+}
+.shepherd-element .shepherd-button:not(:disabled).btn-primary.disabled, .shepherd-element .shepherd-button:not(:disabled).btn-primary:disabled {
+    background-color: #c8431f !important;
+    border-color: #c8431f !important
+}
+.shepherd-element .btn-group .shepherd-button:not(:disabled).btn-primary,
+.shepherd-element .input-group .shepherd-button:not(:disabled).btn-primary {
+    border-right: 1px solid #a8361a;
+    border-left: 1px solid #a8361a
+}
+.bs-stepper .step.active .bs-stepper-circle {
+    background-color: #c8431f
+}
+.bs-stepper .step.active .bs-stepper-icon svg {
+    fill: #c8431f !important
+}
+.bs-stepper .step.active .bs-stepper-icon i,
+.bs-stepper .step.active .bs-stepper-label {
+    color: #c8431f !important
+}
+.bs-stepper .step.crossed .step-trigger .bs-stepper-circle {
+    background-color: #fdf6f4 !important;
+    color: #edbbad !important
+}
+.bs-stepper .step.crossed .step-trigger .bs-stepper-icon svg {
+    fill: #c8431f !important
+}
+.bs-stepper .step.crossed .step-trigger .bs-stepper-icon i {
+    color: #c8431f !important
+}
+.bs-stepper.wizard-icons .step.crossed .bs-stepper-label {
+    color: #c8431f !important
+}
+.bs-stepper.wizard-icons .step.crossed + .line i {
+    color: #c8431f
+}
+.app-chat .sidebar-body .chat-contact-list li.active {
+    background: linear-gradient(72.47deg, #c8431f 22.16%, rgba(200, 67, 31, 0.7) 76.47%)
+}
+[dir=rtl] .app-chat .sidebar-body .chat-contact-list li.active {
+    background: linear-gradient(72.47deg, rgba(200, 67, 31, 0.7) 22.16%, #c8431f 76.47%) !important
+}
+.app-chat .app-chat-history .chat-history .chat-message.chat-message-right .chat-message-text {
+    background-color: #c8431f !important
+}
+.bg-menu-theme.menu-vertical .menu-item.active > .menu-link:not(.menu-toggle) {
+    background: linear-gradient(72.47deg, #c8431f 22.16%, rgba(200, 67, 31, 0.7) 76.47%);
+    box-shadow: 0px 2px 6px 0px rgba(200, 67, 31, 0.48)
+}
+[dir=rtl] .bg-menu-theme.menu-vertical .menu-item.active > .menu-link:not(.menu-toggle) {
+    background: linear-gradient(72.47deg, rgba(200, 67, 31, 0.7) 22.16%, #c8431f 76.47%) !important
+}
+.bg-menu-theme.menu-horizontal .menu-inner > .menu-item.active > .menu-link.menu-toggle {
+    background: linear-gradient(72.47deg, #c8431f 22.16%, rgba(200, 67, 31, 0.7) 76.47%);
+    box-shadow: 0px 2px 6px 0px rgba(200, 67, 31, 0.48)
+}
+[dir=rtl] .bg-menu-theme.menu-horizontal .menu-inner > .menu-item.active > .menu-link.menu-toggle {
+    background: linear-gradient(72.47deg, rgba(200, 67, 31, 0.7) 22.16%, #c8431f 76.47%);
+    box-shadow: 0px 2px 6px 0px rgba(200, 67, 31, 0.48)
+}
+.bg-menu-theme.menu-horizontal .menu-item.active > .menu-link:not(.menu-toggle) {
+    background: #fdf6f4;
+    color: #c8431f !important
+}
+
+/* ── derivado de vendor/libs/select2/select2.css ── */
+.select2-results__option[role=option][aria-selected=true] {
+    background-color: #c8431f
+}
+.select2-container--default .select2-results__option--highlighted:not([aria-selected=true]) {
+    background-color: rgba(200, 67, 31, 0.08) !important;
+    color: #c8431f !important
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    color: #c8431f;
+    background-color: rgba(200, 67, 31, 0.16)
+}
+.dark-style .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #dec3bb
+}
+.dark-style .select2-container--default .select2-selection--single .select2-selection__clear {
+    color: #dec3bb
+}
+.dark-style .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    color: #dec3bb
+}
+.dark-style .select2-container--default.select2-container--disabled .select2-selection--multiple {
+    background-color: rgba(200, 155, 142, 0.08)
+}
+.dark-style .select2-container--default.select2-container--disabled .select2-selection--single {
+    background-color: rgba(200, 155, 142, 0.08)
+}
+.dark-style .select2-dropdown {
+    box-shadow: 0 0.25rem 1rem rgba(32, 20, 17, 0.55)
+}
+.dark-style .select2-dropdown.select2-dropdown--above {
+    box-shadow: 0 -0.2rem 1.25rem rgba(32, 20, 17, 0.55) !important
+}
+.dark-style .select2-search__field {
+    color: #dec3bb
+}
+
+/* ── derivado de vendor/libs/typeahead-js/typeahead.css ── */
+.light-style .twitter-typeahead .tt-suggestion:hover, .light-style .twitter-typeahead .tt-suggestion:focus {
+    color: #c8431f;
+    background-color: rgba(200, 67, 31, 0.08)
+}
+.dark-style .twitter-typeahead .tt-menu {
+    color: #dec3bb;
+    box-shadow: 0 0.25rem 1rem rgba(32, 20, 17, 0.55)
+}
+.dark-style .twitter-typeahead .tt-menu .tt-suggestion {
+    color: #e9d7d2
+}
+.dark-style .twitter-typeahead .tt-menu .tt-suggestion:hover, .dark-style .twitter-typeahead .tt-menu .tt-suggestion:focus {
+    color: #c8431f;
+    background-color: rgba(200, 67, 31, 0.08)
+}
+
+/* ── derivado de vendor/libs/bootstrap-select/bootstrap-select.css ── */
+.bootstrap-select .dropdown-menu a:not([href]):not(.active):not(:active):not(.selected):hover {
+    color: #c8431f !important
+}
+.dark-style .bootstrap-select .dropdown-menu {
+    box-shadow: 0 0.25rem 1rem rgba(32, 20, 17, 0.55)
+}
+.dark-style .bootstrap-select .dropdown-menu[data-popper-placement=top-start], .dark-style .bootstrap-select .dropdown-menu[data-popper-placement=top-end] {
+    box-shadow: 0 -0.2rem 1.25rem rgba(32, 20, 17, 0.55) !important
+}
+.dark-style .bootstrap-select .dropdown-menu .popover-header button {
+    color: #dec3bb
+}
+
+/* ── derivado de vendor/libs/bootstrap-daterangepicker/bootstrap-daterangepicker.css ── */
+.light-style .daterangepicker .ranges li:hover {
+    background-color: rgba(200, 67, 31, 0.08);
+    color: #c8431f
+}
+.dark-style .daterangepicker {
+    box-shadow: 0 0.25rem 1rem rgba(32, 20, 17, 0.55)
+}
+.dark-style .daterangepicker table thead {
+    color: #e9d7d2
+}
+.dark-style .daterangepicker td.active:not(.off) {
+    box-shadow: 0 0.125rem 0.25rem rgba(32, 20, 17, 0.4)
+}
+.dark-style .daterangepicker td.week,
+.dark-style .daterangepicker th.week {
+    color: #dec3bb
+}
+.dark-style .daterangepicker td.disabled,
+.dark-style .daterangepicker option.disabled {
+    color: #b48c80
+}
+.dark-style .daterangepicker td.off {
+    color: #b48c80
+}
+.dark-style .daterangepicker .ranges li:hover {
+    background-color: rgba(200, 67, 31, 0.08);
+    color: #c8431f
+}
+.dark-style .daterangepicker .calendar-table .next span,
+.dark-style .daterangepicker .calendar-table .prev span {
+    border-color: #dec3bb
+}
+.dark-style .daterangepicker select {
+    color: #e9d7d2
+}
+.dark-style .daterangepicker select.hourselect, .dark-style .daterangepicker select.minuteselect, .dark-style .daterangepicker select.secondselect, .dark-style .daterangepicker select.ampmselect {
+    color: #dec3bb
+}
+.dark-style .daterangepicker select.monthselect option, .dark-style .daterangepicker select.yearselect option {
+    color: #dec3bb
+}
+.dark-style .daterangepicker select.monthselect option:disabled, .dark-style .daterangepicker select.yearselect option:disabled {
+    color: #b48c80
+}
+.dark-style .daterangepicker .calendar-time select.disabled {
+    color: #c89b8e
+}
+
+/* ── derivado de vendor/libs/fullcalendar/fullcalendar.css ── */
+.light-style .fc-event-primary:not(.fc-list-event) {
+    background-color: #fbeeea !important;
+    color: #c8431f !important
+}
+.light-style .fc-event-primary.fc-list-event .fc-list-event-dot {
+    border-color: #c8431f !important
+}
+.dark-style .fc .fc-toolbar .fc-prev-button .fc-icon,
+.dark-style .fc .fc-toolbar .fc-next-button .fc-icon {
+    color: #dec3bb
+}
+.dark-style .fc .fc-list .fc-list-table .fc-list-event:hover td {
+    background-color: rgba(200, 155, 142, 0.08)
+}
+.dark-style .fc .fc-timegrid-axis-cushion.fc-scrollgrid-shrink-cushion {
+    color: #b48c80
+}
+.dark-style .fc .fc-day-disabled {
+    background-color: rgba(200, 155, 142, 0.16)
+}
+.dark-style .fc-event-primary:not(.fc-list-event) {
+    background-color: #5f463f !important;
+    color: #c8431f !important
+}
+.dark-style .fc-event-primary.fc-list-event .fc-list-event-dot {
+    border-color: #c8431f !important
+}
+
+/* ── derivado de vendor/libs/toastr/toastr.css ── */
+.toast-message a {
+    color: #c8431f
+}
+.toast-message a:hover {
+    color: rgba(200, 67, 31, 0.6)
+}
+.dark-style #toast-container .toast-close-button {
+    color: #b48c80 !important
+}
+.dark-style #toast-container .toast-title {
+    color: #e9d7d2
+}
+.dark-style #toast-container > div {
+    box-shadow: 0 0.25rem 1rem rgba(32, 20, 17, 0.55)
+}
+.dark-style #toast-container > .toast-success,
+.dark-style #toast-container .toast-error,
+.dark-style #toast-container .toast-info,
+.dark-style #toast-container .toast-warning {
+    color: #e9d7d2
+}
+
+/* ── derivado de vendor/libs/jquery-timepicker/jquery-timepicker.css ── */
+.light-style .ui-timepicker-list li:hover {
+    background: rgba(200, 67, 31, 0.08);
+    color: #c8431f
+}
+.dark-style .ui-timepicker-wrapper {
+    box-shadow: 0 0.25rem 1rem rgba(32, 20, 17, 0.55)
+}
+.dark-style .ui-timepicker-list li {
+    color: #dec3bb
+}
+.dark-style .ui-timepicker-list li:hover {
+    background: rgba(200, 67, 31, 0.08);
+    color: #c8431f
+}
+.dark-style .ui-timepicker-list li:not(.ui-timepicker-selected) .ui-timepicker-duration {
+    color: #b48c80
+}
+.ui-timepicker-list:hover .dark-style .ui-timepicker-list li:not(.ui-timepicker-selected) .ui-timepicker-duration {
+    color: #b48c80
+}
+.dark-style .ui-timepicker-list li.ui-timepicker-disabled,
+.dark-style .ui-timepicker-list li.ui-timepicker-selected.ui-timepicker-disabled {
+    color: #b48c80 !important
+}

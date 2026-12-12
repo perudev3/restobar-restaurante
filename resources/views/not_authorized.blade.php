@@ -11,7 +11,8 @@
     <meta name="description" content="Sistema de Facturación Electrónica desarrollado por RESTOBAR E.I.R.L." />
     <meta name="author" content="RESTOBAR EIRL.">
 
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-mytems.ico') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon/favicon-umamipro.svg') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-umamipro.ico') }}">
 
 
     <!-- Fonts -->
@@ -39,6 +40,8 @@
     <!-- Page CSS -->
     <!-- Page -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/css/pages/page-misc.css') }}">
+    <!-- UmamiPro: tema visual (paleta del logo) -->
+    <link rel="stylesheet" href="{{ asset('assets/css/umamipro-theme.css') }}" />
 
     <!-- Helpers -->
     <script src="{{ asset('assets/vendor/js/helpers.js') }}"></script>

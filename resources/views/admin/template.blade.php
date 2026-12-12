@@ -21,7 +21,8 @@
     <meta name="description" content="Sistema de Facturación Electrónica desarrollado por RESTOBAR E.I.R.L." />
     <meta name="author" content="RESTOBAR EIRL.">
     <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-mytems.ico') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon/favicon-umamipro.svg') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-umamipro.ico') }}">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,6 +55,8 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/spinkit/spinkit.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/theme-default.css') }}" class="template-customizer-theme-css" />
+    <!-- UmamiPro: tema visual (paleta del logo) -->
+    <link rel="stylesheet" href="{{ asset('assets/css/umamipro-theme.css') }}" />
     @yield('styles')
 
     <script src="{{ asset('assets/vendor/js/template-customizer.js') }}"></script>
@@ -141,10 +144,10 @@
           <div class="app-brand demo">
             <a href="{{ route('admin.home') }}" class="app-brand-link">
                 <span class="app-brand-logo demo">
-                    <img src="{{ asset('assets/img/icons/icon-login.svg') }}" alt=""
+                    <img src="{{ asset('assets/img/branding/umamipro-mark.svg') }}" alt=""
                         class="img-fluid">
                 </span>
-              <span class="app-brand-text demo menu-text fw-bold">RESTOBAR</span>
+              <span class="app-brand-text demo menu-text fw-bold">Umami<span style="color:#F2A93B">Pro</span></span>
             </a>
 
             <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">

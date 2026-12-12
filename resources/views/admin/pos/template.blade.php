@@ -17,7 +17,7 @@
     <meta name="description" content="Sistema de Facturación Electrónica desarrollado por RESTOBAR E.I.R.L." />
     <meta name="author" content="RESTOBAR EIRL.">
     <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-mytems.ico') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-umamipro.ico') }}">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,6 +50,8 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/spinkit/spinkit.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/theme-default.css') }}" class="template-customizer-theme-css" />
+    <!-- UmamiPro: tema visual (paleta del logo) -->
+    <link rel="stylesheet" href="{{ asset('assets/css/umamipro-theme.css') }}" />
     @yield('styles')
 
     <script src="{{ asset('assets/vendor/js/template-customizer.js') }}"></script>
@@ -69,7 +71,7 @@
     <div id="ID-load" class="ID-load">
         <div>
             <div>
-                <img src="{{ asset('assets/img/branding/load.png') }}" alt="" style="width: 55px;">
+                <img src="{{ asset('assets/img/branding/umamipro-load.png') }}" alt="" style="width: 55px;">
             </div>
             <div class="id-load-content">
                 <div class="id-load-icon id-shop">

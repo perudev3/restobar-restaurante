@@ -6,12 +6,13 @@
     <meta charset="utf-8" />
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>Login</title>
+    <title>UmamiPro | Ingreso</title>
     <meta name="description" content="Sistema de Facturación Electrónica desarrollado por RETOBAR E.I.R.L.">
 
 
     <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-mytems.ico') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon/favicon-umamipro.svg') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon-umamipro.ico') }}">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +41,8 @@
     <!-- Page CSS -->
     <!-- Page -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/css/pages/page-auth.css') }}" />
+    <!-- UmamiPro: tema visual (paleta del logo) -->
+    <link rel="stylesheet" href="{{ asset('assets/css/umamipro-theme.css') }}" />
     <!-- Helpers -->
     <script src="{{ asset('assets/vendor/js/helpers.js') }}"></script>
 
@@ -66,7 +69,14 @@
             <!-- Login -->
             <div class="d-flex col-12 col-lg-5 align-items-center p-sm-5 p-4">
                 <div class="w-px-400 mx-auto">
-                    <h3 class="mb-1 fw-bold">Bienvenido a RESTOBAR</h3>
+                    <div class="auth-brand">
+                        <img src="{{ asset('assets/img/branding/umamipro-mark.svg') }}" alt="UmamiPro">
+                        <div>
+                            <div class="auth-wordmark"><span>Umami</span><span class="pro">Pro</span></div>
+                            <div class="auth-tagline mt-1">Sistema para restaurantes</div>
+                        </div>
+                    </div>
+                    <h3 class="mb-1 fw-bold">Bienvenido a UmamiPro</h3>
                     <p class="mb-4">Ingresa a tu cuenta</p>
 
                     <form class="mb-3" action="{{ route('login.login') }}" method="POST">

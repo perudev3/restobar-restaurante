@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="UmamiPro">
+  <rect width="64" height="64" rx="16" fill="#C8431F"/>
+  <g transform="translate(0,5)">
+    <path d="M14 30H50A18 18 0 0 1 14 30Z" fill="#FFF6EA"/>
+    <path d="M32 6C37 12 38 15 38 17A6 6 0 0 1 26 17C26 15 27 12 32 6Z" fill="#F2A93B"/>
+  </g>
+</svg>

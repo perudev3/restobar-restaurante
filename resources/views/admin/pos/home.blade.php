@@ -57,7 +57,7 @@
                                 <div class="d-flex svg-illustration mb-2 gap-2 align-items-center"
                                     style="justify-content: flex-end;">
                                     <div class="app-brand-logo demo">
-                                        <img src="{{ asset('assets/img/icons/icon-login.svg') }}" alt=""
+                                        <img src="{{ asset('assets/img/branding/umamipro-mark.svg') }}" alt=""
                                             class="img-fluid">
                                     </div>
                                     <span class="fw-bold fs-4">{{ $business->razon_social }}</span>
