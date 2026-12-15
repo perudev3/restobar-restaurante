@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'facturacion_api' => ['url' => env('FE_API_URL'), 'token' => env('FE_API_TOKEN'), 'timeout' => env('FE_API_TIMEOUT', 90), 'send_mode' => env('FE_API_SEND_MODE', 'sync')],
 
     /*
     |--------------------------------------------------------------------------
