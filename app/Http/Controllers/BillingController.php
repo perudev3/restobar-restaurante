@@ -13,6 +13,7 @@ use App\Models\PayMode;
 use App\Models\Serie;
 use App\Models\TypeDocument;
 use App\Models\User;
+use App\Services\FacturacionApiService;
 use Barryvdh\DomPDF\Facade as PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -56,7 +57,7 @@ class BillingController extends Controller
                         break;
 
                     case '1':
-                        $btn = '<a target="_blank" href="' . $url_api . 'Xml/xml-firmados/' . $name_file . '" class="text-center text-primary"><i class="far fa-file-code"></i></a>';
+                        $btn = '<a target="_blank" href="' . ($billings->facturacion_api_id ? route('admin.facturacion_file', [$billings->id, 'xml']) : rtrim((string) $url_api, '/') . '/Xml/xml-firmados/' . $name_file) . '" class="text-center text-primary"><i class="far fa-file-code"></i></a>';
                         break;
                 }
                 return $btn;
@@ -75,7 +76,7 @@ class BillingController extends Controller
                         break;
 
                     case '1':
-                        $btn .= '<a target="_blank" href="' . $url_api . 'Cdr/' . $name_file . '" class="text-center text-primary"><i class="fas fa-file-alt"></i></a>';
+                        $btn .= '<a target="_blank" href="' . ($billings->facturacion_api_id ? route('admin.facturacion_file', [$billings->id, 'cdr']) : rtrim((string) $url_api, '/') . '/Cdr/' . $name_file) . '" class="text-center text-primary"><i class="fas fa-file-alt"></i></a>';
                         break;
                 }
                 return $btn;
@@ -239,142 +240,16 @@ class BillingController extends Controller
         return $pdf->download($data["name"] . '.pdf');
     }
 
-    public function send(Request $request)
+    public function send(Request $request, FacturacionApiService $facturacionApi)
     {
-        if (!$request->ajax()) {
-            echo json_encode([
-                'status'    => false,
-                'msg'       => 'Intente de nuevo',
-                'type'      => 'warning'
-            ]);
-            return;
-        }
-        $id                 = $request->input('id');
-        $factura            = DB::select("CALL get_bf(?)", [$id])[0];
-        $detalle            = DB::select("CALL get_detail_bf(?)", [$id]);
-        if ($factura->cdr == 1) {
-            echo json_encode([
-                'status'    => false,
-                'msg'       => 'El comprobante ya fue enviado',
-                'type'      => 'warning'
-            ]);
-            return;
-        }
+        if (!$request->ajax()) return response()->json(['status' => false, 'msg' => 'Intente de nuevo', 'type' => 'warning']);
+        return response()->json($facturacionApi->emit((int) $request->input('id')));
+    }
 
-        $codigo_comprobante             = TypeDocument::where('id', $factura->idtipo_comprobante)->first()->codigo;
-        $id_doc_cliente                 = Client::where('id', $factura->idcliente)->first()->iddoc;
-        $tipo_documento_cliente         = IdentityDocumentType::where('id', $id_doc_cliente)->first()->codigo;
-        $dni_ruc                        = Client::where('id', $factura->idcliente)->first()->dni_ruc;
-        $nombre_cliente                 = Client::where('id', $factura->idcliente)->first()->nombres;
-        $direccion_cliente              = Client::where('id', $factura->idcliente)->first()->direccion;
-        $ubigeo_cliente                 = Client::where('id', $factura->idcliente)->first()->ubigeo;
-        $email_cliente                  = Client::where('id', $factura->idcliente)->first()->email;
-        $detalle_ubigeo                 = $this->get_ubigeo($ubigeo_cliente);
-        $tipo_moneda                    = Currency::where('id', $factura->idmoneda)->first()->codigo;
-        $idserie                        = Serie::where('idtipo_documento', $factura->idtipo_comprobante)->first()->id;
-        $empresa                        = Business::where('id', 1)->first();
-
-        $data                           = [];
-        $data['tipOperacion']           = "0101";
-        $data['fecEmision']             = $factura->fecha_emision;
-        $data['fecVencimiento']         = $factura->fecha_vencimiento;
-        $data['tipComp']                = $codigo_comprobante;
-        $data['serieComp']              = $factura->serie;
-        $data['numeroComp']             = $factura->correlativo;
-        $data['tipDocUsuario']          = $tipo_documento_cliente;
-        $data['codCliente']             = strval($factura->idcliente);
-        $data['numDocUsuario']          = $dni_ruc;
-        $data['rznSocialUsuario']       = $nombre_cliente;
-        $data['codPaisCliente']         = "PE";
-        $data['codLocalEmisor']         = "";
-        $data['desDireccionCliente']    = $direccion_cliente;
-        $data['deptCliente']            = $detalle_ubigeo['departamento'];
-        $data['provCliente']            = $detalle_ubigeo['provincia'];
-        $data['distCliente']            = $detalle_ubigeo['distrito'];
-        $data['urbCliente']             = "";
-        $data['codUbigeoCliente']       = $ubigeo_cliente;
-        $data['tipMoneda']              = $tipo_moneda;
-        $data['tipCambio']              = "0.00";
-        $data['Gravada']                = $factura->gravada;
-        $data['Exonerada']              = $factura->exonerada;
-        $data['Inafecta']               = $factura->inafecta;
-        $data['Gratuita']               = "0.00";
-        $data['Anticipo']               = "0.00";
-        $data['DsctoGlobal']            = "0.00";
-        $data['otrosCargos']            = "0.00";
-        $data['mtoIgv']                 = strval(round($factura->igv, 2));
-        $data['mtoTotal']               = $factura->total;
-        $data['servidorSunat']          = $empresa->servidor_sunat;
-        $data['envioSunat']             = true;
-        $data['UBL']                    = "2.1";
-        $data['idserie']                = strval($idserie);
-        $data['numdias']                = "0";
-        $data['Cat10']                  = "00"; // Nota de débito
-        $data['Cat09']                  = "00"; // Nota de crédito
-        $data['docRef']                 = "";
-        $data['CodDir']                 = "";
-        $data['tipPago']                = "01";
-        $data['accion']                 = false;
-        $data['obs']                    = $factura->observaciones;
-        $data['saltosLinea']            = "1";
-        $data['impresion']              = "A4";
-        $data['rucEmp']                 = $empresa->ruc;
-        $data['dirEmp']                 = "";
-        $data['emailCli']               = $email_cliente;
-        $igv                            = 0;
-        $precio__unitario               = 0;
-
-        foreach ($detalle as $i => $product) {
-            if ($product->idcodigo_igv == 1) // Aplica igv
-            {
-                $igv                    = number_format((((float) $product->precio_unitario - (float) $product->precio_unitario / 1.18) * (int) $product->cantidad), 2, ".", "");
-                $precio__unitario   = number_format(($product->precio_unitario - ((float) $product->precio_unitario - (float) $product->precio_unitario / 1.18)), 5, ".", "");
-            } else {
-                $igv                = 0;
-                $precio__unitario   = number_format($product->precio_unitario, 5, ".", "");
-            }
-
-            $data['items'][] =
-                [
-                    'CodItem'               => strval($product->id),
-                    'codUnidadMedida'       => $product->unidad,
-                    'ctdUnidadItem'         => strval(ceil($product->cantidad)),
-                    'codProducto'           => strval($product->id),
-                    'desItem'               => $product->producto,
-                    'mtoValorUnitario'      => strval(number_format(($precio__unitario * $product->cantidad), 2, ".", "")),
-                    'mtoDsctoItem'          => "0.00",
-                    'mtoIgvItem'            => strval($igv),
-                    'tipAfeIGV'             => $product->codigo_igv,
-                    'tipPrecio'             => "01",
-                    'mtoPrecioVentaItem'    => strval(number_format((($precio__unitario * $product->cantidad)) + $igv, 2, ".", "")),
-                    'mtoValorVentaItem'     => strval(number_format((($precio__unitario * $product->cantidad)), 2, ".", "")),
-                    'porcentajeIgv'         => strval(ceil($product->igv)),
-                ];
-        }
-        echo json_encode([
-            'status'    => true,
-            'data'      => $data,
-            'idfactura' => $id,
-            'empresa'   => $empresa
-        ]);
+    public function downloadApiFile(int $id, string $type, FacturacionApiService $facturacionApi)
+    {
+        return $facturacionApi->download(Billing::findOrFail($id), $type);
     }
 
     public function update_cdr_bf(Request $request)
-    {
-        if (!$request->ajax()) {
-            echo json_encode([
-                'status'    => false,
-                'msg'       => 'Intente de nuevo',
-                'type'      => 'warning'
-            ]);
-            return;
-        }
-
-        $idfactura          = $request->input('idfactura');
-        Billing::where('id', $idfactura)->update([
-            'cdr'           => 1,
-            'estado_cpe'    => 1
-        ]);
-        echo json_encode(['status'  => true]);
-    }
 }
