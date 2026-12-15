@@ -213,6 +213,7 @@ Route::post('/check-cash-active'        , [PosController::class, 'check_cash'])-
 Route::get('/billings'                  , [BillingController::class, 'index'])->name('admin.billings')->middleware('can:admin.billings'); 
 Route::get('/get-billings'              , [BillingController::class, 'get'])->name('admin.get_billings');
 Route::post('/update-cdr-bf'            , [BillingController::class, 'update_cdr_bf'])->name('admin.update_cdr_bf');
+Route::get('/billings/{id}/facturacion-file/{type}', [BillingController::class, 'downloadApiFile'])->where(['type' => 'xml|cdr'])->name('admin.facturacion_file');
 Route::post('/send-bf-sunat'            , [BillingController::class, 'send'])->name('admin.send_bf');
 Route::post('/print-billing'            , [BillingController::class, 'print'])->name('admin.print_billing');
 Route::get('/download-billing/{id}'     , [BillingController::class, 'download'])->name('admin.download_billing');
