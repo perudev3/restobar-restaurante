@@ -252,4 +252,7 @@ class BillingController extends Controller
     }
 
     public function update_cdr_bf(Request $request)
+    {
+        return response()->json(['status' => true]);
+    }
 }
