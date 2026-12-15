@@ -42,6 +42,9 @@ class Billing extends Model
         'idusuario',
         'idcaja',
         'vuelto',
-        'qr'
+        'qr',
+        'facturacion_api_id',
+        'facturacion_api_numero',
+        'facturacion_api_estado'
     ];
 }
