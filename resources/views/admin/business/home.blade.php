@@ -76,9 +76,10 @@
                                 </div>
 
                                 <div class="col-12 col-md-8 mb-3">
-                                    <label for="url_api">URL Api</label>
+                                    <label for="url_api">URL API anterior (solo archivos antiguos)</label>
                                     <input type="text" id="url_api" class="form-control" name="url_api"
                                         value="{{ $business->url_api }}" />
+<small class="text-muted">La nueva Facturacion API se configura en el .env del servidor; no coloque aquí su URL.</small>
                                 </div>
 
                                 <div class="col-12 col-md-4 mb-3">
