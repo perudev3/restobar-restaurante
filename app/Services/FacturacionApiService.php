@@ -84,6 +84,7 @@ class FacturacionApiService
                     'cantidad' => (float) $item->cantidad,
                     'precio_unitario' => (float) $item->precio_unitario,
                     'tipo_afectacion' => (string) ($item->codigo_igv ?? '10'),
+                    'porcentaje_igv' => (float) ($item->igv ?? 18),
                 ];
             }
 
