@@ -77,15 +77,31 @@ class FacturacionApiService
                 $payload['fecha_vencimiento'] = date('Y-m-d', strtotime($row->fecha_vencimiento));
             }
             foreach ($details as $item) {
-                $payload['items'][] = [
+                $afectacion = (string) ($item->codigo_igv ?? '10');
+
+                $apiItem = [
                     'codigo' => (string) ($item->id ?? ''),
                     'descripcion' => (string) ($item->producto ?? 'Producto'),
                     'unidad' => substr((string) ($item->unidad ?? 'NIU'), 0, 5),
                     'cantidad' => (float) $item->cantidad,
                     'precio_unitario' => (float) $item->precio_unitario,
-                    'tipo_afectacion' => (string) ($item->codigo_igv ?? '10'),
-                    'porcentaje_igv' => (float) ($item->igv ?? 18),
+                    'tipo_afectacion' => $afectacion,
                 ];
+
+                // SUNAT/API solo admite porcentaje_igv para operaciones gravadas.
+                // En productos exonerados o inafectos no se debe enviar 0.
+                if (in_array($afectacion, ['10', '11', '12', '13', '14', '15', '16'], true)) {
+                    $porcentajeIgv = (float) ($item->igv ?? 18);
+
+                    // Evita enviar porcentajes fuera del catálogo aceptado por Facturacion API.
+                    if (!in_array($porcentajeIgv, [18.0, 10.0, 8.0, 4.0], true)) {
+                        $porcentajeIgv = 18.0;
+                    }
+
+                    $apiItem['porcentaje_igv'] = $porcentajeIgv;
+                }
+
+                $payload['items'][] = $apiItem;
             }
 
             $endpoint = match ((string) $type->codigo) {
