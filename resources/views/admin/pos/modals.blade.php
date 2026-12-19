@@ -1,7 +1,6 @@
 <div class="modal fade" id="modalConfirmSale" data-bs-backdrop="static" tabindex="-1">
     <div class="modal-dialog modal-lg">
-        <form id="form_save" class="modal-content" onsubmit="event.preventDefault()">
-            @csrf
+        <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="modalConfirmSaleTitle">Procesar Pago</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -189,7 +188,7 @@
 
                     <div class="col-12 mt-3 text-end">
                         <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button class="btn btn-primary btn-confirm-pay">
+                        <button type="button" class="btn btn-primary btn-confirm-pay">
                             <span class="text-confirm-pay">Generar</span>
                             <span class="spinner-border spinner-border-sm me-1 d-none text-confirm-payment" role="status"
                                 aria-hidden="true"></span>
@@ -199,6 +198,6 @@
                 </div>
                 </form>
             </div>
-        </form>
+        </div>
     </div>
 </div>
