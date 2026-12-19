@@ -421,88 +421,105 @@
         }
     });
 
-    $('body').on('click', '.btn-confirm-pay', function() {
+    $('body').on('click', '.btn-confirm-pay', function(event) {
         event.preventDefault();
-        let form = $('#form-save-sale').serializeArray();
-        form[form.length] = {
-            "name": "idorder",
-            "value": $('input[name="idorder"]').val()
+        event.stopPropagation();
+
+        const $button = $(this);
+        if ($button.data('saving')) {
+            return;
+        }
+
+        const $modal = $('#modalConfirmSale');
+        const form = $('#form-save-sale').serializeArray();
+
+        // Enviar explícitamente todos los campos del comprobante y del pedido.
+        const fields = {
+            idorder: $modal.find('input[name="idorder"]').val(),
+            iddocumento_tipo: $modal.find('input[name="iddocumento_tipo"]').val(),
+            quantity_paying: $modal.find('input[name="quantity_paying"]').val(),
+            quantity_paying_2: $modal.find('input[name="quantity_paying_2"]').val(),
+            quantity_paying_3: $modal.find('input[name="quantity_paying_3"]').val(),
+            dni_ruc: $modal.find('select[name="dni_ruc"]').val(),
+            modo_pago: $modal.find('select[name="modo_pago"]').val(),
+            modo_pago_2: $modal.find('select[name="modo_pago_2"]').val(),
+            modo_pago_3: $modal.find('select[name="modo_pago_3"]').val(),
+            _token: "{{ csrf_token() }}",
+            serie_sale: $modal.find('#serie-sale').text(),
+            difference: $modal.find('#difference').text()
         };
-        form[form.length] = {
-            "name": "iddocumento_tipo",
-            "value": $('input[name="iddocumento_tipo"]').val()
-        };
-        form[form.length] = {
-            "name": "quantity_paying",
-            "value": $('input[name="quantity_paying"]').val()
-        };
-        form[form.length] = {
-            "name": "quantity_paying_2",
-            "value": $('input[name="quantity_paying_2"]').val()
-        };
-        form[form.length] = {
-            "name": "quantity_paying_3",
-            "value": $('input[name="quantity_paying_3"]').val()
-        };
-        form[form.length] = {
-            "name": "dni_ruc",
-            "value": $('select[name="dni_ruc"]').val()
-        };
-        form[form.length] = {
-            "name": "modo_pago",
-            "value": $('select[name="modo_pago"]').val()
-        };
-        form[form.length] = {
-            "name": "modo_pago_2",
-            "value": $('select[name="modo_pago_2"]').val()
-        };
-        form[form.length] = {
-            "name": "modo_pago_3",
-            "value": $('select[name="modo_pago_3"]').val()
-        };
-        form[form.length] = {
-            "name": "_token",
-            "value": "{{ csrf_token() }}"
-        };
-        form[form.length] = {
-            "name": "serie_sale",
-            "value": $('#serie-sale').text()
-        };
-        form[form.length] = {
-            "name": "difference",
-            "value": $('#difference').text()
-        };
+
+        Object.keys(fields).forEach(function(name) {
+            form.push({ name: name, value: fields[name] == null ? '' : fields[name] });
+        });
+
+        if (!fields.idorder || !fields.dni_ruc || !fields.serie_sale) {
+            toast_msg('Faltan datos del pedido, cliente o serie. Cierre y vuelva a abrir el cobro.', 'warning');
+            return;
+        }
 
         $.ajax({
             url: "{{ route('admin.save_billing_order') }}",
             method: 'POST',
             data: form,
+            dataType: 'json',
+            timeout: 60000,
             beforeSend: function() {
-                $('.btn-confirm-pay').prop('disabled', true);
-                $('.text-confirm-pay').addClass('d-none');
-                $('.text-confirm-payment').removeClass('d-none');
+                $button.data('saving', true).prop('disabled', true);
+                $button.find('.text-confirm-pay').addClass('d-none');
+                $button.find('.text-confirm-payment').removeClass('d-none');
             },
             success: function(r) {
-                if (!r.status) {
-                    $('.btn-confirm-pay').prop('disabled', false);
-                    $('.text-confirm-pay').removeClass('d-none');
-                    $('.text-confirm-payment').addClass('d-none');
-                    toast_msg(r.msg, r.type);
+                if (!r || r.status !== true) {
+                    $button.data('saving', false).prop('disabled', false);
+                    $button.find('.text-confirm-pay').removeClass('d-none');
+                    $button.find('.text-confirm-payment').addClass('d-none');
+                    toast_msg((r && (r.msg || r.message)) || 'No se pudo generar el comprobante.', (r && r.type) || 'error');
                     return;
                 }
 
-                if (r.type_document == '7') {
-                    // Open ticket sale note
-                    $('.btn-confirm-pay').prop('disabled', false);
-                    $('.text-confirm-pay').removeClass('d-none');
-                    $('.text-confirm-payment').addClass('d-none');
+                // El pedido ya quedó facturado y marcado como pagado en el servidor.
+                // Cerrar el modal antes de iniciar impresión o comunicación con SUNAT.
+                $modal.modal('hide');
+                $button.data('saving', false).prop('disabled', false);
+                $button.find('.text-confirm-pay').removeClass('d-none');
+                $button.find('.text-confirm-payment').addClass('d-none');
+
+                if (typeof reload_table === 'function') {
+                    reload_table();
+                }
+
+                if (String(r.type_document) === '7') {
                     open_ticket_sn(r.pdf);
                 } else {
-                    // Send billing
                     send_data_sunat(r.id, r.pdf);
                 }
             },
-            dataType: 'json'
+            error: function(xhr, textStatus) {
+                $button.data('saving', false).prop('disabled', false);
+                $button.find('.text-confirm-pay').removeClass('d-none');
+                $button.find('.text-confirm-payment').addClass('d-none');
+
+                let message = 'No se pudo completar la solicitud.';
+                if (xhr.responseJSON) {
+                    message = xhr.responseJSON.msg || xhr.responseJSON.message || message;
+                } else if (textStatus === 'timeout') {
+                    message = 'La solicitud tardó demasiado. Verifique el estado del pedido antes de intentar cobrarlo nuevamente.';
+                } else if (xhr.status === 419) {
+                    message = 'La sesión venció. Recargue la página e inicie sesión nuevamente.';
+                } else if (xhr.status === 500) {
+                    message = 'El servidor encontró un error al generar el comprobante. Revise el registro de Laravel.';
+                } else if (xhr.status) {
+                    message += ' Código HTTP: ' + xhr.status + '.';
+                } else if (textStatus === 'parsererror') {
+                    message = 'El servidor no devolvió una respuesta JSON válida. Revise el registro de Laravel.';
+                }
+
+                toast_msg(message, 'error');
+            },
+            complete: function() {
+                $button.data('saving', false);
+            }
         });
     });
 
