@@ -658,6 +658,10 @@
                     return;
                 }
 
+                // La venta ya fue guardada correctamente: cerrar el modal de emisión
+                // sin esperar la impresión ni la respuesta posterior del servicio de facturación.
+                $('#modalConfirmSale').modal('hide');
+
                 if (r.type_document == '7') {
                     // Open ticket sale note
                     $('.btn-confirm-pay').prop('disabled', false);
