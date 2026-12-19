@@ -592,8 +592,9 @@
     });
 
     // Save Payment
-    $('body').on('click', '.btn-confirm-pay', function() {
+    $('body').on('click', '.btn-confirm-pay', function(event) {
         event.preventDefault();
+        event.stopPropagation();
         let form = $('#form-save-sale').serializeArray();
         form[form.length] = {
             "name": "iddocumento_tipo",
@@ -672,6 +673,17 @@
                     // Send billing
                     send_data_sunat(r.id, r.pdf);
                 }
+            },
+            error: function(xhr) {
+                $('.btn-confirm-pay').prop('disabled', false);
+                $('.text-confirm-pay').removeClass('d-none');
+                $('.text-confirm-payment').addClass('d-none');
+
+                let message = 'No se pudo registrar la venta. Intente nuevamente.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    message = xhr.responseJSON.message;
+                }
+                toast_msg(message, 'error');
             },
             dataType: 'json'
         });
