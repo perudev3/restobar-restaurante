@@ -4868,3 +4868,92 @@ a:hover, a:focus, .link-primary:hover, .link-primary:focus { color: var(--up-pri
 .text-success { color: #185C37 !important; }
 .text-danger { color: #8F1D16 !important; }
 .btn-label-primary { color: var(--up-primary-hover) !important; }
+
+
+/* ===== Sidebar UmamiPro — espresso, terracota y ámbar ===== */
+:root {
+  --up-sidebar-bg: #302820;
+  --up-sidebar-text: #F5EBD6;
+  --up-sidebar-muted: #CDBFA9;
+  --up-sidebar-hover: #44372D;
+  --up-sidebar-active: #C4461E;
+}
+.bg-menu-theme,
+.layout-menu .bg-menu-theme,
+.layout-menu {
+  background: var(--up-sidebar-bg) !important;
+  color: var(--up-sidebar-text) !important;
+}
+.bg-menu-theme .menu-inner-shadow {
+  background: linear-gradient(var(--up-sidebar-bg) 40%, rgba(48, 40, 32, .12) 96%, transparent) !important;
+}
+.bg-menu-theme .menu-link,
+.bg-menu-theme .menu-text,
+.bg-menu-theme .menu-horizontal-prev,
+.bg-menu-theme .menu-horizontal-next {
+  color: var(--up-sidebar-text) !important;
+}
+.bg-menu-theme .menu-link .menu-icon,
+.bg-menu-theme .menu-link .menu-toggle-icon {
+  color: var(--up-accent) !important;
+}
+.bg-menu-theme .menu-link:hover,
+.bg-menu-theme .menu-link:focus,
+.bg-menu-theme .menu-item.open:not(.menu-item-closing) > .menu-toggle {
+  color: #FFFFFF !important;
+  background-color: var(--up-sidebar-hover) !important;
+}
+.bg-menu-theme .menu-link:hover .menu-icon,
+.bg-menu-theme .menu-link:focus .menu-icon {
+  color: var(--up-accent) !important;
+}
+.bg-menu-theme .menu-item.disabled .menu-link {
+  color: #A99B89 !important;
+}
+.bg-menu-theme .menu-header {
+  color: var(--up-accent) !important;
+  letter-spacing: .07em;
+  font-weight: 700;
+}
+.bg-menu-theme .menu-header:before,
+.bg-menu-theme .menu-sub > .menu-item > .menu-link:before {
+  color: var(--up-sidebar-muted) !important;
+  background-color: var(--up-sidebar-muted);
+}
+.bg-menu-theme .menu-item.active > .menu-link,
+.bg-menu-theme .menu-link.active,
+.bg-menu-theme.menu-vertical .menu-item.active > .menu-link:not(.menu-toggle) {
+  color: #FFFFFF !important;
+  background: linear-gradient(105deg, #C4461E 0%, #A63815 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(164, 56, 21, .28) !important;
+}
+.bg-menu-theme .menu-item.active > .menu-link .menu-icon,
+.bg-menu-theme .menu-item.active > .menu-link .menu-toggle-icon {
+  color: #FFFFFF !important;
+}
+.bg-menu-theme .menu-sub {
+  background: transparent;
+}
+.bg-menu-theme .menu-sub > .menu-item > .menu-link {
+  color: var(--up-sidebar-muted) !important;
+}
+.bg-menu-theme .menu-sub > .menu-item > .menu-link:hover,
+.bg-menu-theme .menu-sub > .menu-item.active > .menu-link {
+  color: var(--up-accent) !important;
+  background: rgba(232, 162, 54, .10) !important;
+}
+.bg-menu-theme .menu-inner > .menu-item.open > .menu-sub::before {
+  background-color: rgba(245, 235, 214, .20) !important;
+}
+.bg-menu-theme .menu-inner > .menu-item.open > .menu-link.menu-toggle,
+.bg-menu-theme .menu-inner > .menu-item.active > .menu-link.menu-toggle {
+  background-color: rgba(245, 235, 214, .08) !important;
+}
+.menu-vertical .app-brand {
+  border-bottom: 1px solid rgba(245, 235, 214, .14) !important;
+}
+.bg-menu-theme .ps__thumb-y,
+.bg-menu-theme .ps__rail-y.ps--clicking > .ps__thumb-y {
+  background-color: rgba(232, 162, 54, .55) !important;
+}
