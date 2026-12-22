@@ -147,7 +147,7 @@
                     <img src="{{ asset('assets/img/branding/umamipro-mark.svg') }}" alt=""
                         class="img-fluid">
                 </span>
-              <span class="app-brand-text demo menu-text fw-bold">Umami<span style="color:#F2A93B">Pro</span></span>
+              <span class="app-brand-text demo menu-text fw-bold">Umami<span style="color:var(--up-accent)">Pro</span></span>
             </a>
 
             <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
