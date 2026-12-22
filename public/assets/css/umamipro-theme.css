@@ -4957,3 +4957,76 @@ a:hover, a:focus, .link-primary:hover, .link-primary:focus { color: var(--up-pri
 .bg-menu-theme .ps__rail-y.ps--clicking > .ps__thumb-y {
   background-color: rgba(232, 162, 54, .55) !important;
 }
+
+/* ===== Corrección definitiva del sidebar del dashboard =====
+   Este bloque apunta al aside real de admin/template.blade.php.
+   Se mantiene al final del tema y prevalece sobre el tema violeta Sneat. */
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme,
+#layout-menu.layout-menu.bg-menu-theme {
+  --bs-menu-bg: #302820;
+  --bs-menu-color: #F5EBD6;
+  --bs-menu-active-bg: #C4461E;
+  --bs-menu-active-color: #FFFFFF;
+  background: #302820 !important;
+  background-color: #302820 !important;
+  color: #F5EBD6 !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-inner,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-inner > .menu-item,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-sub {
+  background-color: transparent !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-inner-shadow {
+  background: linear-gradient(#302820 40%, rgba(48, 40, 32, .12) 96%, transparent) !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-link,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-text,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-horizontal-prev,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-horizontal-next {
+  color: #F5EBD6 !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-link .menu-icon,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-link .menu-toggle-icon {
+  color: #E8A236 !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-link:hover,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-link:focus,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-item.open:not(.menu-item-closing) > .menu-toggle {
+  color: #FFFFFF !important;
+  background: #44372D !important;
+  background-color: #44372D !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-item.active > .menu-link,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-link.active,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme.menu-vertical .menu-item.active > .menu-link:not(.menu-toggle) {
+  color: #FFFFFF !important;
+  background: linear-gradient(105deg, #C4461E 0%, #A63815 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(164, 56, 21, .28) !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-item.active > .menu-link .menu-icon,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-item.active > .menu-link .menu-toggle-icon {
+  color: #FFFFFF !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-header,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-header-text {
+  color: #E8A236 !important;
+  letter-spacing: .07em;
+  font-weight: 700;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-sub > .menu-item > .menu-link {
+  color: #CDBFA9 !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-sub > .menu-item.active > .menu-link,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-sub > .menu-item > .menu-link:hover {
+  color: #E8A236 !important;
+  background: rgba(232, 162, 54, .10) !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-sub > .menu-item > .menu-link:before,
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .menu-header:before {
+  color: #CDBFA9 !important;
+  background-color: #CDBFA9 !important;
+}
+#layout-menu.layout-menu.menu-vertical.bg-menu-theme .app-brand {
+  border-bottom: 1px solid rgba(245, 235, 214, .14) !important;
+}
