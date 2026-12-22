@@ -56,8 +56,9 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/theme-default.css') }}" class="template-customizer-theme-css" />
     <!-- UmamiPro: tema visual (paleta del logo) -->
-    <link rel="stylesheet" href="{{ asset('assets/css/umamipro-theme.css') }}" />
     @yield('styles')
+    <!-- Tema UmamiPro al final para prevalecer sobre estilos de cada vista; versión para invalidar caché -->
+    <link rel="stylesheet" href="{{ asset('assets/css/umamipro-theme.css') }}?v=20261222-sidebar" />
 
     <script src="{{ asset('assets/vendor/js/template-customizer.js') }}"></script>
 
